@@ -1,51 +1,50 @@
 from typing import List
 
 
+def build_board(queen_cols: List[int], n: int) -> List[str]:
+    board = []
+    for col in queen_cols:
+        board.append("." * col + "Q" + "." * (n - col - 1))
+    return board
+
+
+def is_safe(row: int, col: int, used_cols: List[bool],
+            used_diag: List[bool], used_anti: List[bool], n: int) -> bool:
+    return not (used_cols[col] or used_diag[row - col + n - 1] or used_anti[row + col])
+
+
+def place_queens(row: int, n: int, queen_cols: List[int], used_cols: List[bool],
+                 used_diag: List[bool], used_anti: List[bool],
+                 solutions: List[List[str]]) -> None:
+    if row == n:
+        solutions.append(build_board(queen_cols, n))
+        return
+    for col in range(n):
+        if not is_safe(row, col, used_cols, used_diag, used_anti, n):
+            continue
+        queen_cols.append(col)
+        used_cols[col] = True
+        used_diag[row - col + n - 1] = True
+        used_anti[row + col] = True
+
+        place_queens(row + 1, n, queen_cols, used_cols, used_diag, used_anti, solutions)
+
+        queen_cols.pop()
+        used_cols[col] = False
+        used_diag[row - col + n - 1] = False
+        used_anti[row + col] = False
+
+
 def solve_n_queens(n: int) -> List[List[str]]:
-    solutions = []
-    queens = [0] * n  # queens[row] = column of the queen placed in that row
-    full = (1 << n) - 1
-
-    # Iterative backtracking using bitmasks for occupied columns and diagonals.
-    # Per-row state: occupied masks on entry and the columns still untried.
-    cols_stack = [0] * (n + 1)
-    d1_stack = [0] * (n + 1)
-    d2_stack = [0] * (n + 1)
-    avail_stack = [full] * (n + 1)
-
-    row = 0
-    avail_stack[0] = full
-
-    while row >= 0:
-        avail = avail_stack[row]
-        if avail == 0:
-            row -= 1
-            continue
-
-        bit = avail & -avail
-        avail_stack[row] = avail ^ bit
-        queens[row] = bit.bit_length() - 1
-
-        if row == n - 1:
-            solutions.append(
-                ["." * c + "Q" + "." * (n - c - 1) for c in queens]
-            )
-            continue
-
-        cols = cols_stack[row] | bit
-        d1 = ((d1_stack[row] | bit) << 1) & full
-        d2 = (d2_stack[row] | bit) >> 1
-
-        row += 1
-        cols_stack[row] = cols
-        d1_stack[row] = d1
-        d2_stack[row] = d2
-        avail_stack[row] = full & ~(cols | d1 | d2)
-
+    solutions: List[List[str]] = []
+    used_cols = [False] * n
+    used_diag = [False] * (2 * n - 1)
+    used_anti = [False] * (2 * n - 1)
+    place_queens(0, n, [], used_cols, used_diag, used_anti, solutions)
     return solutions
 
 
-if __name__ == "__main__":
-    print(solve_n_queens(4))
-    print(solve_n_queens(1))
-    print([len(solve_n_queens(i)) for i in range(1, 10)])
+# LeetCode entry point: delegates to the procedural functions above.
+class Solution:
+    def solveNQueens(self, n: int) -> List[List[str]]:
+        return solve_n_queens(n)

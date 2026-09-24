@@ -1,32 +1,33 @@
 from typing import List
 
 
+def format_solution(queen_cols: List[int], n: int) -> List[str]:
+    return ["." * col + "Q" + "." * (n - col - 1) for col in queen_cols]
+
+
+def search(row: int, n: int, cols: int, diag: int, anti: int,
+           queen_cols: List[int], solutions: List[List[str]]) -> None:
+    if row == n:
+        solutions.append(format_solution(queen_cols, n))
+        return
+    full_mask = (1 << n) - 1
+    free = full_mask & ~(cols | diag | anti)
+    while free:
+        bit = free & -free
+        free ^= bit
+        queen_cols[row] = bit.bit_length() - 1
+        search(row + 1, n, cols | bit, ((diag | bit) << 1) & full_mask,
+               (anti | bit) >> 1, queen_cols, solutions)
+
+
 def solve_n_queens(n: int) -> List[List[str]]:
-    solutions = []
-    cols_of_row = [0] * n  # cols_of_row[r] = column of the queen in row r
-    used_cols = [False] * n
-    used_diag = [False] * (2 * n - 1)  # r + c
-    used_anti = [False] * (2 * n - 1)  # r - c + n - 1
-
-    def backtrack(row: int) -> None:
-        if row == n:
-            solutions.append(["." * c + "Q" + "." * (n - c - 1) for c in cols_of_row])
-            return
-        for col in range(n):
-            d = row + col
-            a = row - col + n - 1
-            if used_cols[col] or used_diag[d] or used_anti[a]:
-                continue
-            used_cols[col] = used_diag[d] = used_anti[a] = True
-            cols_of_row[row] = col
-            backtrack(row + 1)
-            used_cols[col] = used_diag[d] = used_anti[a] = False
-
-    backtrack(0)
+    solutions: List[List[str]] = []
+    queen_cols = [0] * n
+    search(0, n, 0, 0, 0, queen_cols, solutions)
     return solutions
 
 
-if __name__ == "__main__":
-    print(solve_n_queens(4))
-    print(solve_n_queens(1))
-    print([len(solve_n_queens(i)) for i in range(1, 10)])
+# LeetCode entry point: delegates to the procedural functions above.
+class Solution:
+    def solveNQueens(self, n: int) -> List[List[str]]:
+        return solve_n_queens(n)

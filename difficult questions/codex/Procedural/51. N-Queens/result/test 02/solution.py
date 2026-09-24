@@ -1,44 +1,80 @@
-def solveNQueens(n: int) -> list[list[str]]:
-    """Return every valid arrangement of n queens on an n x n board."""
-    solutions = []
-    queen_columns = [-1] * n
-    used_columns = set()
-    used_main_diagonals = set()  # row - column
-    used_anti_diagonals = set()  # row + column
+from typing import List
 
-    def build_board() -> list[str]:
-        board = []
-        for column in queen_columns:
-            board.append("." * column + "Q" + "." * (n - column - 1))
-        return board
 
-    def place_queen(row: int) -> None:
-        if row == n:
-            solutions.append(build_board())
-            return
+def build_board(queen_columns: List[int], n: int) -> List[str]:
+    board = []
 
-        for column in range(n):
-            main_diagonal = row - column
-            anti_diagonal = row + column
+    for column in queen_columns:
+        board.append("." * column + "Q" + "." * (n - column - 1))
 
-            if (
-                column in used_columns
-                or main_diagonal in used_main_diagonals
-                or anti_diagonal in used_anti_diagonals
-            ):
-                continue
+    return board
 
-            queen_columns[row] = column
-            used_columns.add(column)
-            used_main_diagonals.add(main_diagonal)
-            used_anti_diagonals.add(anti_diagonal)
 
-            place_queen(row + 1)
+def place_queens(
+    row: int,
+    n: int,
+    queen_columns: List[int],
+    used_columns: List[bool],
+    used_main_diagonals: List[bool],
+    used_anti_diagonals: List[bool],
+    solutions: List[List[str]],
+) -> None:
+    if row == n:
+        solutions.append(build_board(queen_columns, n))
+        return
 
-            used_columns.remove(column)
-            used_main_diagonals.remove(main_diagonal)
-            used_anti_diagonals.remove(anti_diagonal)
-            queen_columns[row] = -1
+    for column in range(n):
+        main_diagonal = row - column + n - 1
+        anti_diagonal = row + column
 
-    place_queen(0)
+        if (
+            used_columns[column]
+            or used_main_diagonals[main_diagonal]
+            or used_anti_diagonals[anti_diagonal]
+        ):
+            continue
+
+        queen_columns.append(column)
+        used_columns[column] = True
+        used_main_diagonals[main_diagonal] = True
+        used_anti_diagonals[anti_diagonal] = True
+
+        place_queens(
+            row + 1,
+            n,
+            queen_columns,
+            used_columns,
+            used_main_diagonals,
+            used_anti_diagonals,
+            solutions,
+        )
+
+        queen_columns.pop()
+        used_columns[column] = False
+        used_main_diagonals[main_diagonal] = False
+        used_anti_diagonals[anti_diagonal] = False
+
+
+def solve_n_queens(n: int) -> List[List[str]]:
+    solutions: List[List[str]] = []
+    queen_columns: List[int] = []
+    used_columns = [False] * n
+    used_main_diagonals = [False] * (2 * n - 1)
+    used_anti_diagonals = [False] * (2 * n - 1)
+
+    place_queens(
+        0,
+        n,
+        queen_columns,
+        used_columns,
+        used_main_diagonals,
+        used_anti_diagonals,
+        solutions,
+    )
+
     return solutions
+
+
+class Solution:
+    def solveNQueens(self, n: int) -> List[List[str]]:
+        return solve_n_queens(n)
