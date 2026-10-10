@@ -1,4 +1,4 @@
-difficult questions\claude code\Procedural\51. N-Queen\51. N-Queen.md
+difficult questions\claude code\Procedural\51. N-Queens\51. N-Queens.md
 resolva está questão,criando dentro da pasta result a pasta test 01 e colocando o arquivo .py dentro da pasta criada  
 
 

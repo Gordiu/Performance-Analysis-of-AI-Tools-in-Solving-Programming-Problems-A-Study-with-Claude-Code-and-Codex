@@ -14,7 +14,12 @@ Os problemas estão organizados em dois níveis de dificuldade, cada um contendo
             ├── <número>. <Nome do Problema>.md   # enunciado do problema
             ├── link.txt                           # URL do problema original no LeetCode
             └── result/                             # código gerado pela IA para este problema/paradigma
+                └── test 01 … test 05/              # cinco execuções independentes do mesmo prompt
+                    ├── Solution.java | solution.py # solução gerada (Java em OOP, Python em Procedural)
+                    └── resultado.png               # print do resultado obtido
 ```
+
+Cada pasta `result/` contém cinco testes (`test 01` a `test 05`). Cada teste guarda exatamente dois arquivos: a solução gerada pela IA (`Solution.java` no paradigma orientado a objetos, `solution.py` no procedural) e o `resultado.png` com o print do resultado.
 
 Cada arquivo `.md` de problema segue o formato:
 
