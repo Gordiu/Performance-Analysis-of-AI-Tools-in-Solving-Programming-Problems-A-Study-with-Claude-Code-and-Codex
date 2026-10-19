@@ -1,15 +1,16 @@
-difficult questions\claude code\Procedural\51. N-Queens\51. N-Queens.md
-resolva está questão,criando dentro da pasta result a pasta test 01 e colocando o arquivo .py dentro da pasta criada  
-
-
 difficult questions\codex\Procedural\51. N-Queens\51. N-Queens.md
-resolva está questão,criando dentro da pasta result a pasta test 01 e colocando o arquivo .py dentro da pasta criada 
+resolva está questão para ser aceita no leetcode de forma procedural,criando dentro da pasta result a pasta test 01  e colocando o arquivo .py dentro da pasta criada  
 
+
+difficult questions\codex\Procedural\126. Word Ladder II\126. Word Ladder II.md
+resolva está questão para ser aceita no leetcode de forma procedural,criando dentro da pasta result a pasta test 01
+e colocando o arquivo .py dentro da pasta criada
+ 
 ------------------------------------------------------------------------------
 
-easy questions\claude code\Object Oriented Programming\119. Pascal's Triangle II\119. Pascal's Triangle II.md
+difficult questions\claude code\Object Oriented Programming\126. Word Ladder II\126. Word Ladder II.md
 resolva está questão,criando dentro da pasta result a pasta test 01 e colocando o arquivo .java dentro da pasta criada
 
 
-easy questions\codex\Object Oriented Programming\119. Pascal's Triangle II\119. Pascal's Triangle II.md
+easy questions\codex\Object Oriented Programming\495. Teemo Attacking\495. Teemo Attacking.md
 resolva está questão,criando dentro da pasta result a pasta test 01 e colocando o arquivo .java dentro da pasta criada
