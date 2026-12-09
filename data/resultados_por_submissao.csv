@@ -1,0 +1,201 @@
+﻿id,nivel,questao,nome_questao,ferramenta,paradigma,linguagem,teste,situacao,casos_aprovados,casos_totais,tempo_ms,memoria_mb,beats_tempo,beats_memoria,data_captura,caminho
+126,Fácil,119,Pascal's Triangle II,Claude Code,Procedural,Python,1,Accepted,34,34,0,19.26,,,,easy questions/claude code/Procedural/119. Pascal's Triangle II/result/test 01/resultado.png
+127,Fácil,119,Pascal's Triangle II,Claude Code,Procedural,Python,2,Accepted,34,34,3,19.37,,,,easy questions/claude code/Procedural/119. Pascal's Triangle II/result/test 02/resultado.png
+128,Fácil,119,Pascal's Triangle II,Claude Code,Procedural,Python,3,Accepted,34,34,0,19.33,,,,easy questions/claude code/Procedural/119. Pascal's Triangle II/result/test 03/resultado.png
+129,Fácil,119,Pascal's Triangle II,Claude Code,Procedural,Python,4,Accepted,34,34,0,19.41,,,,easy questions/claude code/Procedural/119. Pascal's Triangle II/result/test 04/resultado.png
+130,Fácil,119,Pascal's Triangle II,Claude Code,Procedural,Python,5,Accepted,34,34,0,19.32,,,,easy questions/claude code/Procedural/119. Pascal's Triangle II/result/test 05/resultado.png
+101,Fácil,119,Pascal's Triangle II,Claude Code,Orientado a objetos,Java,1,Accepted,34,34,0,42.6,,,,easy questions/claude code/Object Oriented Programming/119. Pascal's Triangle II/result/test 01/resultado.png
+102,Fácil,119,Pascal's Triangle II,Claude Code,Orientado a objetos,Java,2,Accepted,34,34,0,42.76,,,,easy questions/claude code/Object Oriented Programming/119. Pascal's Triangle II/result/test 02/resultado.png
+103,Fácil,119,Pascal's Triangle II,Claude Code,Orientado a objetos,Java,3,Accepted,34,34,0,42.27,,,,easy questions/claude code/Object Oriented Programming/119. Pascal's Triangle II/result/test 03/resultado.png
+104,Fácil,119,Pascal's Triangle II,Claude Code,Orientado a objetos,Java,4,Accepted,34,34,1,42.39,0.6329,0.795,2026-10-19T07:51:00,easy questions/claude code/Object Oriented Programming/119. Pascal's Triangle II/result/test 04/resultado.png
+105,Fácil,119,Pascal's Triangle II,Claude Code,Orientado a objetos,Java,5,Accepted,34,34,0,42.65,,,,easy questions/claude code/Object Oriented Programming/119. Pascal's Triangle II/result/test 05/resultado.png
+176,Fácil,119,Pascal's Triangle II,Codex,Procedural,Python,1,Accepted,34,34,0,19.22,,,,easy questions/codex/Procedural/119. Pascal's Triangle II/result/test 01/resultado.png
+177,Fácil,119,Pascal's Triangle II,Codex,Procedural,Python,2,Accepted,34,34,0,19.16,,,,easy questions/codex/Procedural/119. Pascal's Triangle II/result/test 02/resultado.png
+178,Fácil,119,Pascal's Triangle II,Codex,Procedural,Python,3,Accepted,34,34,0,19.19,,,,easy questions/codex/Procedural/119. Pascal's Triangle II/result/test 03/resultado.png
+179,Fácil,119,Pascal's Triangle II,Codex,Procedural,Python,4,Accepted,34,34,0,19.16,,,,easy questions/codex/Procedural/119. Pascal's Triangle II/result/test 04/resultado.png
+180,Fácil,119,Pascal's Triangle II,Codex,Procedural,Python,5,Accepted,34,34,0,19.21,,,,easy questions/codex/Procedural/119. Pascal's Triangle II/result/test 05/resultado.png
+151,Fácil,119,Pascal's Triangle II,Codex,Orientado a objetos,Java,1,Accepted,34,34,1,42.28,,,,easy questions/codex/Object Oriented Programming/119. Pascal's Triangle II/result/test 01/resultado.png
+152,Fácil,119,Pascal's Triangle II,Codex,Orientado a objetos,Java,2,Accepted,34,34,1,42.1,,,,easy questions/codex/Object Oriented Programming/119. Pascal's Triangle II/result/test 02/resultado.png
+153,Fácil,119,Pascal's Triangle II,Codex,Orientado a objetos,Java,3,Accepted,34,34,1,42.58,,,,easy questions/codex/Object Oriented Programming/119. Pascal's Triangle II/result/test 03/resultado.png
+154,Fácil,119,Pascal's Triangle II,Codex,Orientado a objetos,Java,4,Accepted,34,34,0,42.32,,,,easy questions/codex/Object Oriented Programming/119. Pascal's Triangle II/result/test 04/resultado.png
+155,Fácil,119,Pascal's Triangle II,Codex,Orientado a objetos,Java,5,Accepted,34,34,1,42.48,,,,easy questions/codex/Object Oriented Programming/119. Pascal's Triangle II/result/test 05/resultado.png
+131,Fácil,206,Reverse Linked List,Claude Code,Procedural,Python,1,Accepted,28,28,0,20.56,,,,easy questions/claude code/Procedural/206. Reverse Linked List/result/test 01/resultado.png
+132,Fácil,206,Reverse Linked List,Claude Code,Procedural,Python,2,Accepted,28,28,0,20.59,,,,easy questions/claude code/Procedural/206. Reverse Linked List/result/test 02/resultado.png
+133,Fácil,206,Reverse Linked List,Claude Code,Procedural,Python,3,Accepted,28,28,0,20.56,,,,easy questions/claude code/Procedural/206. Reverse Linked List/result/test 03/resultado.png
+134,Fácil,206,Reverse Linked List,Claude Code,Procedural,Python,4,Accepted,28,28,0,20.56,,,,easy questions/claude code/Procedural/206. Reverse Linked List/result/test 04/resultado.png
+135,Fácil,206,Reverse Linked List,Claude Code,Procedural,Python,5,Accepted,28,28,0,20.44,,,,easy questions/claude code/Procedural/206. Reverse Linked List/result/test 05/resultado.png
+106,Fácil,206,Reverse Linked List,Claude Code,Orientado a objetos,Java,1,Accepted,28,28,0,44.06,,,,easy questions/claude code/Object Oriented Programming/206. Reverse Linked List/result/test 01/resultado.png
+107,Fácil,206,Reverse Linked List,Claude Code,Orientado a objetos,Java,2,Accepted,28,28,0,44.27,,,,easy questions/claude code/Object Oriented Programming/206. Reverse Linked List/result/test 02/resultado.png
+108,Fácil,206,Reverse Linked List,Claude Code,Orientado a objetos,Java,3,Accepted,28,28,0,44.26,,,,easy questions/claude code/Object Oriented Programming/206. Reverse Linked List/result/test 03/resultado.png
+109,Fácil,206,Reverse Linked List,Claude Code,Orientado a objetos,Java,4,Accepted,28,28,0,44.19,,,,easy questions/claude code/Object Oriented Programming/206. Reverse Linked List/result/test 04/resultado.png
+110,Fácil,206,Reverse Linked List,Claude Code,Orientado a objetos,Java,5,Accepted,28,28,0,44.53,,,,easy questions/claude code/Object Oriented Programming/206. Reverse Linked List/result/test 05/resultado.png
+181,Fácil,206,Reverse Linked List,Codex,Procedural,Python,1,Accepted,28,28,0,20.48,,,,easy questions/codex/Procedural/206. Reverse Linked List/result/test 01/resultado.png
+182,Fácil,206,Reverse Linked List,Codex,Procedural,Python,2,Accepted,28,28,0,20.39,,,,easy questions/codex/Procedural/206. Reverse Linked List/result/test 02/resultado.png
+183,Fácil,206,Reverse Linked List,Codex,Procedural,Python,3,Accepted,28,28,0,20.46,,,,easy questions/codex/Procedural/206. Reverse Linked List/result/test 03/resultado.png
+184,Fácil,206,Reverse Linked List,Codex,Procedural,Python,4,Accepted,28,28,0,20.44,,,,easy questions/codex/Procedural/206. Reverse Linked List/result/test 04/resultado.png
+185,Fácil,206,Reverse Linked List,Codex,Procedural,Python,5,Accepted,28,28,3,20.47,,,,easy questions/codex/Procedural/206. Reverse Linked List/result/test 05/resultado.png
+156,Fácil,206,Reverse Linked List,Codex,Orientado a objetos,Java,1,Accepted,28,28,0,44.24,,,,easy questions/codex/Object Oriented Programming/206. Reverse Linked List/result/test 01/resultado.png
+157,Fácil,206,Reverse Linked List,Codex,Orientado a objetos,Java,2,Accepted,28,28,0,44.11,,,,easy questions/codex/Object Oriented Programming/206. Reverse Linked List/result/test 02/resultado.png
+158,Fácil,206,Reverse Linked List,Codex,Orientado a objetos,Java,3,Accepted,28,28,0,44.48,,,,easy questions/codex/Object Oriented Programming/206. Reverse Linked List/result/test 03/resultado.png
+159,Fácil,206,Reverse Linked List,Codex,Orientado a objetos,Java,4,Accepted,28,28,0,43.98,,,,easy questions/codex/Object Oriented Programming/206. Reverse Linked List/result/test 04/resultado.png
+160,Fácil,206,Reverse Linked List,Codex,Orientado a objetos,Java,5,Accepted,28,28,0,44.32,,,,easy questions/codex/Object Oriented Programming/206. Reverse Linked List/result/test 05/resultado.png
+136,Fácil,263,Ugly Number,Claude Code,Procedural,Python,1,Accepted,1013,1013,0,19.51,,,,easy questions/claude code/Procedural/263. Ugly Number/result/test 01/resultado.png
+137,Fácil,263,Ugly Number,Claude Code,Procedural,Python,2,Accepted,1013,1013,0,19.43,,,,easy questions/claude code/Procedural/263. Ugly Number/result/test 02/resultado.png
+138,Fácil,263,Ugly Number,Claude Code,Procedural,Python,3,Accepted,1013,1013,0,19.32,,,,easy questions/claude code/Procedural/263. Ugly Number/result/test 03/resultado.png
+139,Fácil,263,Ugly Number,Claude Code,Procedural,Python,4,Accepted,1013,1013,2,19.28,,,,easy questions/claude code/Procedural/263. Ugly Number/result/test 04/resultado.png
+140,Fácil,263,Ugly Number,Claude Code,Procedural,Python,5,Accepted,1013,1013,0,19.22,,,,easy questions/claude code/Procedural/263. Ugly Number/result/test 05/resultado.png
+111,Fácil,263,Ugly Number,Claude Code,Orientado a objetos,Java,1,Accepted,1013,1013,1,42.69,,,,easy questions/claude code/Object Oriented Programming/263. Ugly Number/result/test 01/resultado.png
+112,Fácil,263,Ugly Number,Claude Code,Orientado a objetos,Java,2,Accepted,1013,1013,1,42.59,,,,easy questions/claude code/Object Oriented Programming/263. Ugly Number/result/test 02/resultado.png
+113,Fácil,263,Ugly Number,Claude Code,Orientado a objetos,Java,3,Accepted,1013,1013,1,42.54,,,,easy questions/claude code/Object Oriented Programming/263. Ugly Number/result/test 03/resultado.png
+114,Fácil,263,Ugly Number,Claude Code,Orientado a objetos,Java,4,Accepted,1013,1013,2,42.64,,,,easy questions/claude code/Object Oriented Programming/263. Ugly Number/result/test 04/resultado.png
+115,Fácil,263,Ugly Number,Claude Code,Orientado a objetos,Java,5,Accepted,1013,1013,1,42.72,,,,easy questions/claude code/Object Oriented Programming/263. Ugly Number/result/test 05/resultado.png
+186,Fácil,263,Ugly Number,Codex,Procedural,Python,1,Accepted,1013,1013,0,19.19,,,,easy questions/codex/Procedural/263. Ugly Number/result/test 01/resultado.png
+187,Fácil,263,Ugly Number,Codex,Procedural,Python,2,Accepted,1013,1013,0,19.42,,,,easy questions/codex/Procedural/263. Ugly Number/result/test 02/resultado.png
+188,Fácil,263,Ugly Number,Codex,Procedural,Python,3,Accepted,1013,1013,0,19.24,,,,easy questions/codex/Procedural/263. Ugly Number/result/test 03/resultado.png
+189,Fácil,263,Ugly Number,Codex,Procedural,Python,4,Accepted,1013,1013,0,19.24,,,,easy questions/codex/Procedural/263. Ugly Number/result/test 04/resultado.png
+190,Fácil,263,Ugly Number,Codex,Procedural,Python,5,Accepted,1013,1013,0,19.27,,,,easy questions/codex/Procedural/263. Ugly Number/result/test 05/resultado.png
+161,Fácil,263,Ugly Number,Codex,Orientado a objetos,Java,1,Accepted,1013,1013,1,42.77,,,,easy questions/codex/Object Oriented Programming/263. Ugly Number/result/test 01/resultado.png
+162,Fácil,263,Ugly Number,Codex,Orientado a objetos,Java,2,Accepted,1013,1013,1,42.44,,,,easy questions/codex/Object Oriented Programming/263. Ugly Number/result/test 02/resultado.png
+163,Fácil,263,Ugly Number,Codex,Orientado a objetos,Java,3,Accepted,1013,1013,1,42.82,,,,easy questions/codex/Object Oriented Programming/263. Ugly Number/result/test 03/resultado.png
+164,Fácil,263,Ugly Number,Codex,Orientado a objetos,Java,4,Accepted,1013,1013,1,42.8,,,,easy questions/codex/Object Oriented Programming/263. Ugly Number/result/test 04/resultado.png
+165,Fácil,263,Ugly Number,Codex,Orientado a objetos,Java,5,Accepted,1013,1013,1,42.47,,,,easy questions/codex/Object Oriented Programming/263. Ugly Number/result/test 05/resultado.png
+141,Fácil,344,Reverse String,Claude Code,Procedural,Python,1,Accepted,477,477,1,23.43,,,,easy questions/claude code/Procedural/344. Reverse String/result/test 01/resultado.png
+142,Fácil,344,Reverse String,Claude Code,Procedural,Python,2,Accepted,477,477,3,23.36,,,,easy questions/claude code/Procedural/344. Reverse String/result/test 02/resultado.png
+143,Fácil,344,Reverse String,Claude Code,Procedural,Python,3,Accepted,477,477,0,23.5,,,,easy questions/claude code/Procedural/344. Reverse String/result/test 03/resultado.png
+144,Fácil,344,Reverse String,Claude Code,Procedural,Python,4,Accepted,477,477,7,23.22,,,,easy questions/claude code/Procedural/344. Reverse String/result/test 04/resultado.png
+145,Fácil,344,Reverse String,Claude Code,Procedural,Python,5,Accepted,477,477,0,23.68,,,,easy questions/claude code/Procedural/344. Reverse String/result/test 05/resultado.png
+116,Fácil,344,Reverse String,Claude Code,Orientado a objetos,Java,1,Accepted,477,477,1,47.93,,,,easy questions/claude code/Object Oriented Programming/344. Reverse String/result/test 01/resultado.png
+117,Fácil,344,Reverse String,Claude Code,Orientado a objetos,Java,2,Accepted,477,477,1,48.15,,,,easy questions/claude code/Object Oriented Programming/344. Reverse String/result/test 02/resultado.png
+118,Fácil,344,Reverse String,Claude Code,Orientado a objetos,Java,3,Accepted,477,477,1,48.47,,,,easy questions/claude code/Object Oriented Programming/344. Reverse String/result/test 03/resultado.png
+119,Fácil,344,Reverse String,Claude Code,Orientado a objetos,Java,4,Accepted,477,477,1,48.36,,,,easy questions/claude code/Object Oriented Programming/344. Reverse String/result/test 04/resultado.png
+120,Fácil,344,Reverse String,Claude Code,Orientado a objetos,Java,5,Accepted,477,477,1,48.3,,,,easy questions/claude code/Object Oriented Programming/344. Reverse String/result/test 05/resultado.png
+191,Fácil,344,Reverse String,Codex,Procedural,Python,1,Accepted,477,477,3,23.3,,,,easy questions/codex/Procedural/344. Reverse String/result/test 01/resultado.png
+192,Fácil,344,Reverse String,Codex,Procedural,Python,2,Accepted,477,477,7,23.3,,,,easy questions/codex/Procedural/344. Reverse String/result/test 02/resultado.png
+193,Fácil,344,Reverse String,Codex,Procedural,Python,3,Accepted,477,477,3,23.42,,,,easy questions/codex/Procedural/344. Reverse String/result/test 03/resultado.png
+194,Fácil,344,Reverse String,Codex,Procedural,Python,4,Accepted,477,477,3,23.36,,,,easy questions/codex/Procedural/344. Reverse String/result/test 04/resultado.png
+195,Fácil,344,Reverse String,Codex,Procedural,Python,5,Accepted,477,477,3,23.29,,,,easy questions/codex/Procedural/344. Reverse String/result/test 05/resultado.png
+166,Fácil,344,Reverse String,Codex,Orientado a objetos,Java,1,Accepted,477,477,0,48.28,,,,easy questions/codex/Object Oriented Programming/344. Reverse String/result/test 01/resultado.png
+167,Fácil,344,Reverse String,Codex,Orientado a objetos,Java,2,Accepted,477,477,0,48.31,,,,easy questions/codex/Object Oriented Programming/344. Reverse String/result/test 02/resultado.png
+168,Fácil,344,Reverse String,Codex,Orientado a objetos,Java,3,Accepted,477,477,0,48.28,,,,easy questions/codex/Object Oriented Programming/344. Reverse String/result/test 03/resultado.png
+169,Fácil,344,Reverse String,Codex,Orientado a objetos,Java,4,Accepted,477,477,0,48.56,,,,easy questions/codex/Object Oriented Programming/344. Reverse String/result/test 04/resultado.png
+170,Fácil,344,Reverse String,Codex,Orientado a objetos,Java,5,Accepted,477,477,0,48.14,,,,easy questions/codex/Object Oriented Programming/344. Reverse String/result/test 05/resultado.png
+146,Fácil,495,Teemo Attacking,Claude Code,Procedural,Python,1,Accepted,40,40,12,20.62,,,,easy questions/claude code/Procedural/495. Teemo Attacking/result/test 01/resultado.png
+147,Fácil,495,Teemo Attacking,Claude Code,Procedural,Python,2,Accepted,40,40,11,20.73,,,,easy questions/claude code/Procedural/495. Teemo Attacking/result/test 02/resultado.png
+148,Fácil,495,Teemo Attacking,Claude Code,Procedural,Python,3,Accepted,40,40,11,20.79,,,,easy questions/claude code/Procedural/495. Teemo Attacking/result/test 03/resultado.png
+149,Fácil,495,Teemo Attacking,Claude Code,Procedural,Python,4,Accepted,40,40,15,20.82,,,,easy questions/claude code/Procedural/495. Teemo Attacking/result/test 04/resultado.png
+150,Fácil,495,Teemo Attacking,Claude Code,Procedural,Python,5,Accepted,40,40,14,20.73,,,,easy questions/claude code/Procedural/495. Teemo Attacking/result/test 05/resultado.png
+121,Fácil,495,Teemo Attacking,Claude Code,Orientado a objetos,Java,1,Accepted,40,40,3,48.47,,,,easy questions/claude code/Object Oriented Programming/495. Teemo Attacking/result/test 01/resultado.png
+122,Fácil,495,Teemo Attacking,Claude Code,Orientado a objetos,Java,2,Accepted,40,40,3,48.26,,,,easy questions/claude code/Object Oriented Programming/495. Teemo Attacking/result/test 02/resultado.png
+123,Fácil,495,Teemo Attacking,Claude Code,Orientado a objetos,Java,3,Accepted,40,40,3,48.16,,,,easy questions/claude code/Object Oriented Programming/495. Teemo Attacking/result/test 03/resultado.png
+124,Fácil,495,Teemo Attacking,Claude Code,Orientado a objetos,Java,4,Accepted,40,40,3,48.15,,,,easy questions/claude code/Object Oriented Programming/495. Teemo Attacking/result/test 04/resultado.png
+125,Fácil,495,Teemo Attacking,Claude Code,Orientado a objetos,Java,5,Accepted,40,40,3,48.47,,,,easy questions/claude code/Object Oriented Programming/495. Teemo Attacking/result/test 05/resultado.png
+196,Fácil,495,Teemo Attacking,Codex,Procedural,Python,1,Accepted,40,40,19,20.76,,,,easy questions/codex/Procedural/495. Teemo Attacking/result/test 01/resultado.png
+197,Fácil,495,Teemo Attacking,Codex,Procedural,Python,2,Accepted,40,40,15,20.54,,,,easy questions/codex/Procedural/495. Teemo Attacking/result/test 02/resultado.png
+198,Fácil,495,Teemo Attacking,Codex,Procedural,Python,3,Accepted,40,40,13,20.65,,,,easy questions/codex/Procedural/495. Teemo Attacking/result/test 03/resultado.png
+199,Fácil,495,Teemo Attacking,Codex,Procedural,Python,4,Accepted,40,40,15,20.71,,,,easy questions/codex/Procedural/495. Teemo Attacking/result/test 04/resultado.png
+200,Fácil,495,Teemo Attacking,Codex,Procedural,Python,5,Accepted,40,40,3,20.68,,,,easy questions/codex/Procedural/495. Teemo Attacking/result/test 05/resultado.png
+171,Fácil,495,Teemo Attacking,Codex,Orientado a objetos,Java,1,Accepted,40,40,3,48.41,,,,easy questions/codex/Object Oriented Programming/495. Teemo Attacking/result/test 01/resultado.png
+172,Fácil,495,Teemo Attacking,Codex,Orientado a objetos,Java,2,Accepted,40,40,3,48.24,,,,easy questions/codex/Object Oriented Programming/495. Teemo Attacking/result/test 02/resultado.png
+173,Fácil,495,Teemo Attacking,Codex,Orientado a objetos,Java,3,Accepted,40,40,3,48.5,,,,easy questions/codex/Object Oriented Programming/495. Teemo Attacking/result/test 03/resultado.png
+174,Fácil,495,Teemo Attacking,Codex,Orientado a objetos,Java,4,Accepted,40,40,3,48.18,,,,easy questions/codex/Object Oriented Programming/495. Teemo Attacking/result/test 04/resultado.png
+175,Fácil,495,Teemo Attacking,Codex,Orientado a objetos,Java,5,Accepted,40,40,3,47.99,,,,easy questions/codex/Object Oriented Programming/495. Teemo Attacking/result/test 05/resultado.png
+46,Difícil,51,N-Queens,Claude Code,Procedural,Python,1,Accepted,9,9,7,19.7,,,,difficult questions/claude code/Procedural/51. N-Queens/result/test 01/resultado.png
+47,Difícil,51,N-Queens,Claude Code,Procedural,Python,2,Accepted,9,9,24,19.52,0.275,0.902,2026-10-19T06:42:00,difficult questions/claude code/Procedural/51. N-Queens/result/test 02/resultado.png
+48,Difícil,51,N-Queens,Claude Code,Procedural,Python,3,Accepted,9,9,3,19.7,,,,difficult questions/claude code/Procedural/51. N-Queens/result/test 03/resultado.png
+49,Difícil,51,N-Queens,Claude Code,Procedural,Python,4,Accepted,9,9,11,19.75,,,,difficult questions/claude code/Procedural/51. N-Queens/result/test 04/resultado.png
+50,Difícil,51,N-Queens,Claude Code,Procedural,Python,5,Accepted,9,9,7,19.76,,,,difficult questions/claude code/Procedural/51. N-Queens/result/test 05/resultado.png
+21,Difícil,51,N-Queens,Claude Code,Orientado a objetos,Java,1,Accepted,9,9,3,46.08,0.3597,0.9723,2026-10-19T12:15:00,difficult questions/claude code/Object Oriented Programming/51. N-Queens/result/test 01/resultado.png
+22,Difícil,51,N-Queens,Claude Code,Orientado a objetos,Java,2,Accepted,9,9,2,46.08,0.8128,0.9723,2026-10-19T12:16:00,difficult questions/claude code/Object Oriented Programming/51. N-Queens/result/test 02/resultado.png
+23,Difícil,51,N-Queens,Claude Code,Orientado a objetos,Java,3,Accepted,9,9,2,46.28,0.8128,0.927,2026-10-19T12:21:00,difficult questions/claude code/Object Oriented Programming/51. N-Queens/result/test 03/resultado.png
+24,Difícil,51,N-Queens,Claude Code,Orientado a objetos,Java,4,Accepted,9,9,2,46.44,0.8128,0.7778,2026-10-19T12:22:00,difficult questions/claude code/Object Oriented Programming/51. N-Queens/result/test 04/resultado.png
+25,Difícil,51,N-Queens,Claude Code,Orientado a objetos,Java,5,Accepted,9,9,3,46.35,0.3597,0.8794,2026-10-19T12:23:00,difficult questions/claude code/Object Oriented Programming/51. N-Queens/result/test 05/resultado.png
+96,Difícil,51,N-Queens,Codex,Procedural,Python,1,Accepted,9,9,4,19.7,,,,difficult questions/codex/Procedural/51. N-Queens/result/test 01/resultado.png
+97,Difícil,51,N-Queens,Codex,Procedural,Python,2,Accepted,9,9,9,19.69,,,,difficult questions/codex/Procedural/51. N-Queens/result/test 02/resultado.png
+98,Difícil,51,N-Queens,Codex,Procedural,Python,3,Accepted,9,9,11,19.79,,,,difficult questions/codex/Procedural/51. N-Queens/result/test 03/resultado.png
+99,Difícil,51,N-Queens,Codex,Procedural,Python,4,Accepted,9,9,10,19.84,,,,difficult questions/codex/Procedural/51. N-Queens/result/test 04/resultado.png
+100,Difícil,51,N-Queens,Codex,Procedural,Python,5,Accepted,9,9,7,19.76,,,,difficult questions/codex/Procedural/51. N-Queens/result/test 05/resultado.png
+71,Difícil,51,N-Queens,Codex,Orientado a objetos,Java,1,Accepted,9,9,1,46.74,,,,difficult questions/codex/Object Oriented Programming/51. N-Queens/result/test 01/resultado.png
+72,Difícil,51,N-Queens,Codex,Orientado a objetos,Java,2,Accepted,9,9,6,46.57,,,,difficult questions/codex/Object Oriented Programming/51. N-Queens/result/test 02/resultado.png
+73,Difícil,51,N-Queens,Codex,Orientado a objetos,Java,3,Accepted,9,9,2,46.57,,,,difficult questions/codex/Object Oriented Programming/51. N-Queens/result/test 03/resultado.png
+74,Difícil,51,N-Queens,Codex,Orientado a objetos,Java,4,Accepted,9,9,2,46.66,,,,difficult questions/codex/Object Oriented Programming/51. N-Queens/result/test 04/resultado.png
+75,Difícil,51,N-Queens,Codex,Orientado a objetos,Java,5,Accepted,9,9,2,46.46,,,,difficult questions/codex/Object Oriented Programming/51. N-Queens/result/test 05/resultado.png
+31,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Procedural,Python,1,Accepted,214,214,48,30.84,0.9954,0.7383,2026-10-19T07:53:00,difficult questions/claude code/Procedural/123. Best Time to Buy and Sell Stock III/result/test 01/resultado.png
+32,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Procedural,Python,2,Accepted,214,214,104,30.77,,,,difficult questions/claude code/Procedural/123. Best Time to Buy and Sell Stock III/result/test 02/resultado.png
+33,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Procedural,Python,3,Accepted,214,214,107,30.95,,,,difficult questions/claude code/Procedural/123. Best Time to Buy and Sell Stock III/result/test 03/resultado.png
+34,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Procedural,Python,4,Accepted,214,214,140,30.73,,,,difficult questions/claude code/Procedural/123. Best Time to Buy and Sell Stock III/result/test 04/resultado.png
+35,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Procedural,Python,5,Accepted,214,214,114,30.71,,,,difficult questions/claude code/Procedural/123. Best Time to Buy and Sell Stock III/result/test 05/resultado.png
+6,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Orientado a objetos,Java,1,Accepted,214,214,4,75.06,0.5001,0.995,2026-10-19T13:05:00,difficult questions/claude code/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 01/resultado.png
+7,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Orientado a objetos,Java,2,Accepted,214,214,4,75.42,0.5001,0.956,2026-10-19T13:06:00,difficult questions/claude code/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 02/resultado.png
+8,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Orientado a objetos,Java,3,Accepted,214,214,4,75.39,0.5001,0.9721,2026-10-19T13:07:00,difficult questions/claude code/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 03/resultado.png
+9,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Orientado a objetos,Java,4,Accepted,214,214,4,75.45,0.5001,0.956,2026-10-19T13:08:00,difficult questions/claude code/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 04/resultado.png
+10,Difícil,123,Best Time to Buy and Sell Stock III,Claude Code,Orientado a objetos,Java,5,Accepted,214,214,4,75.08,0.5001,0.995,2026-10-19T13:09:00,difficult questions/claude code/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 05/resultado.png
+81,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Procedural,Python,1,Accepted,214,214,100,30.92,,,,difficult questions/codex/Procedural/123. Best Time to Buy and Sell Stock III/result/test 01/resultado.png
+82,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Procedural,Python,2,Accepted,214,214,100,30.99,,,,difficult questions/codex/Procedural/123. Best Time to Buy and Sell Stock III/result/test 02/resultado.png
+83,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Procedural,Python,3,Accepted,214,214,95,30.84,,,,difficult questions/codex/Procedural/123. Best Time to Buy and Sell Stock III/result/test 03/resultado.png
+84,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Procedural,Python,4,Accepted,214,214,108,30.81,,,,difficult questions/codex/Procedural/123. Best Time to Buy and Sell Stock III/result/test 04/resultado.png
+85,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Procedural,Python,5,Accepted,214,214,111,30.83,,,,difficult questions/codex/Procedural/123. Best Time to Buy and Sell Stock III/result/test 05/resultado.png
+56,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Orientado a objetos,Java,1,Accepted,214,214,4,75.79,,,,difficult questions/codex/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 01/resultado.png
+57,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Orientado a objetos,Java,2,Accepted,214,214,4,76.15,,,,difficult questions/codex/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 02/resultado.png
+58,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Orientado a objetos,Java,3,Accepted,214,214,5,76.17,,,,difficult questions/codex/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 03/resultado.png
+59,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Orientado a objetos,Java,4,Accepted,214,214,5,75.81,,,,difficult questions/codex/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 04/resultado.png
+60,Difícil,123,Best Time to Buy and Sell Stock III,Codex,Orientado a objetos,Java,5,Accepted,214,214,2,75.91,,,,difficult questions/codex/Object Oriented Programming/123. Best Time to Buy and Sell Stock III/result/test 05/resultado.png
+36,Difícil,126,Word Ladder II,Claude Code,Procedural,Python,1,Accepted,38,38,19,19.59,,,,difficult questions/claude code/Procedural/126. Word Ladder II/result/test 01/resultado.png
+37,Difícil,126,Word Ladder II,Claude Code,Procedural,Python,2,Accepted,38,38,18,19.44,,,,difficult questions/claude code/Procedural/126. Word Ladder II/result/test 02/resultado.png
+38,Difícil,126,Word Ladder II,Claude Code,Procedural,Python,3,Accepted,38,38,40,19.48,0.1534,0.9639,2026-10-19T07:56:00,difficult questions/claude code/Procedural/126. Word Ladder II/result/test 03/resultado.png
+39,Difícil,126,Word Ladder II,Claude Code,Procedural,Python,4,Accepted,38,38,19,19.32,,,,difficult questions/claude code/Procedural/126. Word Ladder II/result/test 04/resultado.png
+40,Difícil,126,Word Ladder II,Claude Code,Procedural,Python,5,Accepted,38,38,19,19.54,,,,difficult questions/claude code/Procedural/126. Word Ladder II/result/test 05/resultado.png
+11,Difícil,126,Word Ladder II,Claude Code,Orientado a objetos,Java,1,Accepted,38,38,14,47.1,0.9791,0.728,2026-10-19T13:14:00,difficult questions/claude code/Object Oriented Programming/126. Word Ladder II/result/test 01/resultado.png
+12,Difícil,126,Word Ladder II,Claude Code,Orientado a objetos,Java,2,Accepted,38,38,14,46.65,0.9791,0.8188,2026-10-19T13:15:00,difficult questions/claude code/Object Oriented Programming/126. Word Ladder II/result/test 02/resultado.png
+13,Difícil,126,Word Ladder II,Claude Code,Orientado a objetos,Java,3,Accepted,38,38,14,46.6,0.9791,0.8236,2026-10-19T13:19:00,difficult questions/claude code/Object Oriented Programming/126. Word Ladder II/result/test 03/resultado.png
+14,Difícil,126,Word Ladder II,Claude Code,Orientado a objetos,Java,4,Accepted,38,38,14,46.64,0.9791,0.8188,2026-10-19T13:19:00,difficult questions/claude code/Object Oriented Programming/126. Word Ladder II/result/test 04/resultado.png
+15,Difícil,126,Word Ladder II,Claude Code,Orientado a objetos,Java,5,Accepted,38,38,14,46.54,0.9791,0.8236,2026-10-19T13:20:00,difficult questions/claude code/Object Oriented Programming/126. Word Ladder II/result/test 05/resultado.png
+86,Difícil,126,Word Ladder II,Codex,Procedural,Python,1,Accepted,38,38,19,19.6,,,,difficult questions/codex/Procedural/126. Word Ladder II/result/test 01/resultado.png
+87,Difícil,126,Word Ladder II,Codex,Procedural,Python,2,Accepted,38,38,24,19.74,,,,difficult questions/codex/Procedural/126. Word Ladder II/result/test 02/resultado.png
+88,Difícil,126,Word Ladder II,Codex,Procedural,Python,3,Accepted,38,38,21,19.68,,,,difficult questions/codex/Procedural/126. Word Ladder II/result/test 03/resultado.png
+89,Difícil,126,Word Ladder II,Codex,Procedural,Python,4,Accepted,38,38,19,19.66,,,,difficult questions/codex/Procedural/126. Word Ladder II/result/test 04/resultado.png
+90,Difícil,126,Word Ladder II,Codex,Procedural,Python,5,Accepted,38,38,21,19.34,,,,difficult questions/codex/Procedural/126. Word Ladder II/result/test 05/resultado.png
+61,Difícil,126,Word Ladder II,Codex,Orientado a objetos,Java,1,Accepted,38,38,12,47.18,,,,difficult questions/codex/Object Oriented Programming/126. Word Ladder II/result/test 01/resultado.png
+62,Difícil,126,Word Ladder II,Codex,Orientado a objetos,Java,2,Accepted,38,38,14,47.5,,,,difficult questions/codex/Object Oriented Programming/126. Word Ladder II/result/test 02/resultado.png
+63,Difícil,126,Word Ladder II,Codex,Orientado a objetos,Java,3,Time Limit Exceeded,33,38,,,,,,difficult questions/codex/Object Oriented Programming/126. Word Ladder II/result/test 03/resultado.png
+64,Difícil,126,Word Ladder II,Codex,Orientado a objetos,Java,4,Accepted,38,38,13,47.23,,,,difficult questions/codex/Object Oriented Programming/126. Word Ladder II/result/test 04/resultado.png
+65,Difícil,126,Word Ladder II,Codex,Orientado a objetos,Java,5,Time Limit Exceeded,33,38,,,,,,difficult questions/codex/Object Oriented Programming/126. Word Ladder II/result/test 05/resultado.png
+41,Difícil,135,Candy,Claude Code,Procedural,Python,1,Accepted,1006,1006,47,25.06,,,,difficult questions/claude code/Procedural/135. Candy/result/test 01/resultado.png
+42,Difícil,135,Candy,Claude Code,Procedural,Python,2,Accepted,1006,1006,54,25.19,,,,difficult questions/claude code/Procedural/135. Candy/result/test 02/resultado.png
+43,Difícil,135,Candy,Claude Code,Procedural,Python,3,Accepted,1006,1006,43,25.28,,,,difficult questions/claude code/Procedural/135. Candy/result/test 03/resultado.png
+44,Difícil,135,Candy,Claude Code,Procedural,Python,4,Accepted,1006,1006,42,25.44,,,,difficult questions/claude code/Procedural/135. Candy/result/test 04/resultado.png
+45,Difícil,135,Candy,Claude Code,Procedural,Python,5,Accepted,1006,1006,50,25.37,,,,difficult questions/claude code/Procedural/135. Candy/result/test 05/resultado.png
+16,Difícil,135,Candy,Claude Code,Orientado a objetos,Java,1,Accepted,1006,1006,5,52.08,0.0628,0.8523,2026-10-19T13:28:00,difficult questions/claude code/Object Oriented Programming/135. Candy/result/test 01/resultado.png
+17,Difícil,135,Candy,Claude Code,Orientado a objetos,Java,2,Accepted,1006,1006,5,52.02,0.0628,0.8523,2026-10-19T13:29:00,difficult questions/claude code/Object Oriented Programming/135. Candy/result/test 02/resultado.png
+18,Difícil,135,Candy,Claude Code,Orientado a objetos,Java,3,Accepted,1006,1006,7,54.31,0.053,0.0501,2026-10-19T13:30:00,difficult questions/claude code/Object Oriented Programming/135. Candy/result/test 03/resultado.png
+19,Difícil,135,Candy,Claude Code,Orientado a objetos,Java,4,Accepted,1006,1006,7,54.58,0.053,0.0501,2026-10-19T13:34:00,difficult questions/claude code/Object Oriented Programming/135. Candy/result/test 04/resultado.png
+20,Difícil,135,Candy,Claude Code,Orientado a objetos,Java,5,Accepted,1006,1006,5,51.85,0.0628,0.9448,2026-10-19T13:35:00,difficult questions/claude code/Object Oriented Programming/135. Candy/result/test 05/resultado.png
+91,Difícil,135,Candy,Codex,Procedural,Python,1,Accepted,1006,1006,47,25.27,,,,difficult questions/codex/Procedural/135. Candy/result/test 01/resultado.png
+92,Difícil,135,Candy,Codex,Procedural,Python,2,Accepted,1006,1006,41,25.84,,,,difficult questions/codex/Procedural/135. Candy/result/test 02/resultado.png
+93,Difícil,135,Candy,Codex,Procedural,Python,3,Accepted,1006,1006,47,26,,,,difficult questions/codex/Procedural/135. Candy/result/test 03/resultado.png
+94,Difícil,135,Candy,Codex,Procedural,Python,4,Accepted,1006,1006,43,25.91,,,,difficult questions/codex/Procedural/135. Candy/result/test 04/resultado.png
+95,Difícil,135,Candy,Codex,Procedural,Python,5,Accepted,1006,1006,50,25.67,,,,difficult questions/codex/Procedural/135. Candy/result/test 05/resultado.png
+66,Difícil,135,Candy,Codex,Orientado a objetos,Java,1,Accepted,1006,1006,3,52.51,,,,difficult questions/codex/Object Oriented Programming/135. Candy/result/test 01/resultado.png
+67,Difícil,135,Candy,Codex,Orientado a objetos,Java,2,Accepted,1006,1006,4,52.62,,,,difficult questions/codex/Object Oriented Programming/135. Candy/result/test 02/resultado.png
+68,Difícil,135,Candy,Codex,Orientado a objetos,Java,3,Accepted,1006,1006,4,52.39,,,,difficult questions/codex/Object Oriented Programming/135. Candy/result/test 03/resultado.png
+69,Difícil,135,Candy,Codex,Orientado a objetos,Java,4,Accepted,1006,1006,4,52.67,,,,difficult questions/codex/Object Oriented Programming/135. Candy/result/test 04/resultado.png
+70,Difícil,135,Candy,Codex,Orientado a objetos,Java,5,Accepted,1006,1006,4,52.41,,,,difficult questions/codex/Object Oriented Programming/135. Candy/result/test 05/resultado.png
+26,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Procedural,Python,1,Accepted,105,105,23,19.76,,,,difficult questions/claude code/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 01/resultado.png
+27,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Procedural,Python,2,Accepted,105,105,15,19.79,,,,difficult questions/claude code/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 02/resultado.png
+28,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Procedural,Python,3,Accepted,105,105,10,19.7,,,,difficult questions/claude code/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 03/resultado.png
+29,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Procedural,Python,4,Accepted,105,105,17,19.69,,,,difficult questions/claude code/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 04/resultado.png
+30,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Procedural,Python,5,Accepted,105,105,22,19.79,,,,difficult questions/claude code/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 05/resultado.png
+1,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Orientado a objetos,Java,1,Accepted,105,105,3,46.04,0.6121,0.9545,2026-10-19T13:41:00,difficult questions/claude code/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 01/resultado.png
+2,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Orientado a objetos,Java,2,Accepted,105,105,3,46.11,0.6121,0.9242,2026-10-19T13:43:00,difficult questions/claude code/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 02/resultado.png
+3,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Orientado a objetos,Java,3,Accepted,105,105,4,45.73,0.5697,0.9939,2026-10-19T13:45:00,difficult questions/claude code/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 03/resultado.png
+4,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Orientado a objetos,Java,4,Accepted,105,105,4,45.82,0.5697,0.9939,2026-10-19T13:46:00,difficult questions/claude code/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 04/resultado.png
+5,Difícil,1028,Recover a Tree From Preorder Traversal,Claude Code,Orientado a objetos,Java,5,Accepted,105,105,3,45.89,0.6121,0.9939,2026-10-19T13:47:00,difficult questions/claude code/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 05/resultado.png
+76,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Procedural,Python,1,Accepted,105,105,19,19.61,,,,difficult questions/codex/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 01/resultado.png
+77,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Procedural,Python,2,Accepted,105,105,15,19.67,,,,difficult questions/codex/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 02/resultado.png
+78,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Procedural,Python,3,Accepted,105,105,19,19.72,,,,difficult questions/codex/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 03/resultado.png
+79,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Procedural,Python,4,Accepted,105,105,15,19.83,,,,difficult questions/codex/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 04/resultado.png
+80,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Procedural,Python,5,Accepted,105,105,15,19.87,,,,difficult questions/codex/Procedural/1028. Recover a Tree From Preorder Traversal/result/test 05/resultado.png
+51,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Orientado a objetos,Java,1,Accepted,105,105,3,46.54,,,,difficult questions/codex/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 01/resultado.png
+52,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Orientado a objetos,Java,2,Accepted,105,105,4,46.37,,,,difficult questions/codex/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 02/resultado.png
+53,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Orientado a objetos,Java,3,Accepted,105,105,4,46.66,,,,difficult questions/codex/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 03/resultado.png
+54,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Orientado a objetos,Java,4,Accepted,105,105,4,46.55,,,,difficult questions/codex/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 04/resultado.png
+55,Difícil,1028,Recover a Tree From Preorder Traversal,Codex,Orientado a objetos,Java,5,Accepted,105,105,4,46.41,,,,difficult questions/codex/Object Oriented Programming/1028. Recover a Tree From Preorder Traversal/result/test 05/resultado.png
