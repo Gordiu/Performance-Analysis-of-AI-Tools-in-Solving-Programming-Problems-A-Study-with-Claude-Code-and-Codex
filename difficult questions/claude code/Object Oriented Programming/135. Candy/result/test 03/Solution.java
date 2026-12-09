@@ -1,50 +1,84 @@
-/**
- * Computes the minimum number of candies using a single pass that tracks
- * ascending and descending runs of ratings (O(n) time, O(1) extra space).
- */
-class CandyDistributor {
-    private final int[] ratings;
-
-    CandyDistributor(int[] ratings) {
-        this.ratings = ratings;
-    }
-
-    int minimumCandies() {
-        int total = 1;   // first child always gets one candy
-        int up = 0;      // length of the current ascending run
-        int down = 0;    // length of the current descending run
-        int peak = 0;    // length of the ascending run leading to the last peak
-
-        for (int i = 1; i < ratings.length; i++) {
-            if (ratings[i] > ratings[i - 1]) {
-                up++;
-                peak = up;
-                down = 0;
-                total += 1 + up;
-            } else if (ratings[i] == ratings[i - 1]) {
-                up = 0;
-                peak = 0;
-                down = 0;
-                total += 1;
-            } else {
-                up = 0;
-                down++;
-                // The peak child must exceed the descending run; bump it if needed.
-                total += 1 + down - (peak >= down ? 1 : 0);
-            }
-        }
-        return total;
+class Solution {
+    public int candy(int[] ratings) {
+        Classroom classroom = new Classroom(ratings);
+        CandyPlanner planner = new CandyPlanner(classroom);
+        return planner.computeMinimumTotal();
     }
 }
 
-public class Solution {
-    public int candy(int[] ratings) {
-        return new CandyDistributor(ratings).minimumCandies();
+class Child {
+    private final int rating;
+    private int candies;
+
+    Child(int rating) {
+        this.rating = rating;
+        this.candies = 1;
     }
 
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        System.out.println(solution.candy(new int[]{1, 0, 2})); // 5
-        System.out.println(solution.candy(new int[]{1, 2, 2})); // 4
+    boolean outranks(Child other) {
+        return this.rating > other.rating;
+    }
+
+    void ensureMoreThan(Child neighbor) {
+        if (outranks(neighbor) && candies <= neighbor.candies) {
+            candies = neighbor.candies + 1;
+        }
+    }
+
+    int getCandies() {
+        return candies;
+    }
+}
+
+class Classroom {
+    private final Child[] children;
+
+    Classroom(int[] ratings) {
+        children = new Child[ratings.length];
+        for (int i = 0; i < ratings.length; i++) {
+            children[i] = new Child(ratings[i]);
+        }
+    }
+
+    int size() {
+        return children.length;
+    }
+
+    Child childAt(int index) {
+        return children[index];
+    }
+}
+
+class CandyPlanner {
+    private final Classroom classroom;
+
+    CandyPlanner(Classroom classroom) {
+        this.classroom = classroom;
+    }
+
+    int computeMinimumTotal() {
+        passLeftToRight();
+        passRightToLeft();
+        return sumCandies();
+    }
+
+    private void passLeftToRight() {
+        for (int i = 1; i < classroom.size(); i++) {
+            classroom.childAt(i).ensureMoreThan(classroom.childAt(i - 1));
+        }
+    }
+
+    private void passRightToLeft() {
+        for (int i = classroom.size() - 2; i >= 0; i--) {
+            classroom.childAt(i).ensureMoreThan(classroom.childAt(i + 1));
+        }
+    }
+
+    private int sumCandies() {
+        int total = 0;
+        for (int i = 0; i < classroom.size(); i++) {
+            total += classroom.childAt(i).getCandies();
+        }
+        return total;
     }
 }

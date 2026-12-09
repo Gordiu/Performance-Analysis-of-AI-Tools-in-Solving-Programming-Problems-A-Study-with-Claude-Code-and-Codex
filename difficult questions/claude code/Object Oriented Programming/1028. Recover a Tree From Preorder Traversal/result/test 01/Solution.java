@@ -1,170 +1,112 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
-import java.util.LinkedList;
-
 /**
  * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
  */
-class TreeNode {
-    int val;
-    TreeNode left;
-    TreeNode right;
-
-    TreeNode() {
-    }
-
-    TreeNode(int val) {
-        this.val = val;
-    }
-
-    TreeNode(int val, TreeNode left, TreeNode right) {
-        this.val = val;
-        this.left = left;
-        this.right = right;
+class Solution {
+    public TreeNode recoverFromPreorder(String traversal) {
+        TraversalParser parser = new TraversalParser(traversal);
+        TreeBuilder builder = new TreeBuilder();
+        while (parser.hasNext()) {
+            builder.add(parser.next());
+        }
+        return builder.getRoot();
     }
 }
 
 /**
- * A single token of the traversal string: a depth (number of dashes)
- * paired with a node value.
+ * A single entry of the traversal: a node value together with its depth.
  */
-class Token {
+class NodeEntry {
     private final int depth;
     private final int value;
 
-    Token(int depth, int value) {
+    public NodeEntry(int depth, int value) {
         this.depth = depth;
         this.value = value;
     }
 
-    int getDepth() {
+    public int getDepth() {
         return depth;
     }
 
-    int getValue() {
+    public int getValue() {
         return value;
     }
 }
 
 /**
- * Converts the raw traversal string into a sequence of tokens.
+ * Reads the traversal string and produces one NodeEntry at a time,
+ * counting the dashes for the depth and the digits for the value.
  */
-class TraversalTokenizer {
-    private final String input;
-    private int position;
+class TraversalParser {
+    private final String traversal;
+    private int position = 0;
 
-    TraversalTokenizer(String input) {
-        this.input = input;
-        this.position = 0;
+    public TraversalParser(String traversal) {
+        this.traversal = traversal;
     }
 
-    List<Token> tokenize() {
-        List<Token> tokens = new ArrayList<>();
-        while (position < input.length()) {
-            int depth = readDashes();
-            int value = readNumber();
-            tokens.add(new Token(depth, value));
-        }
-        return tokens;
+    public boolean hasNext() {
+        return position < traversal.length();
     }
 
-    private int readDashes() {
-        int count = 0;
-        while (position < input.length() && input.charAt(position) == '-') {
-            count++;
+    public NodeEntry next() {
+        int depth = 0;
+        while (position < traversal.length() && traversal.charAt(position) == '-') {
+            depth++;
             position++;
         }
-        return count;
-    }
-
-    private int readNumber() {
         int value = 0;
-        while (position < input.length() && Character.isDigit(input.charAt(position))) {
-            value = value * 10 + (input.charAt(position) - '0');
+        while (position < traversal.length() && Character.isDigit(traversal.charAt(position))) {
+            value = value * 10 + (traversal.charAt(position) - '0');
             position++;
         }
-        return value;
+        return new NodeEntry(depth, value);
     }
 }
 
 /**
- * Rebuilds a binary tree from a list of (depth, value) tokens given in
- * preorder. Uses a recursive descent: a node at depth D owns the following
- * tokens with depth D + 1 as its children (left first, then right).
+ * Rebuilds the tree from entries given in preorder. Keeps the current
+ * path from the root, so the parent of a new node is the node on the
+ * path at depth - 1.
  */
 class TreeBuilder {
-    private final List<Token> tokens;
-    private int index;
+    private final Deque<TreeNode> path = new ArrayDeque<>();
+    private TreeNode root;
 
-    TreeBuilder(List<Token> tokens) {
-        this.tokens = tokens;
-        this.index = 0;
+    public void add(NodeEntry entry) {
+        TreeNode node = new TreeNode(entry.getValue());
+        while (path.size() > entry.getDepth()) {
+            path.pop();
+        }
+        if (path.isEmpty()) {
+            root = node;
+        } else {
+            attach(path.peek(), node);
+        }
+        path.push(node);
     }
 
-    TreeNode build() {
-        if (tokens.isEmpty()) {
-            return null;
+    private void attach(TreeNode parent, TreeNode child) {
+        if (parent.left == null) {
+            parent.left = child;
+        } else {
+            parent.right = child;
         }
-        return buildNode(0);
     }
 
-    private TreeNode buildNode(int depth) {
-        TreeNode node = new TreeNode(tokens.get(index).getValue());
-        index++;
-
-        if (hasChildAt(depth + 1)) {
-            node.left = buildNode(depth + 1);
-        }
-        if (hasChildAt(depth + 1)) {
-            node.right = buildNode(depth + 1);
-        }
-        return node;
-    }
-
-    private boolean hasChildAt(int depth) {
-        return index < tokens.size() && tokens.get(index).getDepth() == depth;
-    }
-}
-
-public class Solution {
-    public TreeNode recoverFromPreorder(String traversal) {
-        List<Token> tokens = new TraversalTokenizer(traversal).tokenize();
-        return new TreeBuilder(tokens).build();
-    }
-
-    // ---- Local test helpers (not part of the LeetCode submission) ----
-
-    private static String levelOrder(TreeNode root) {
-        List<String> out = new ArrayList<>();
-        Queue<TreeNode> queue = new LinkedList<>();
-        queue.add(root);
-        while (!queue.isEmpty()) {
-            TreeNode node = queue.poll();
-            if (node == null) {
-                out.add("null");
-                continue;
-            }
-            out.add(String.valueOf(node.val));
-            queue.add(node.left);
-            queue.add(node.right);
-        }
-        int end = out.size();
-        while (end > 0 && out.get(end - 1).equals("null")) {
-            end--;
-        }
-        return out.subList(0, end).toString();
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        String[] inputs = {
-            "1-2--3--4-5--6--7",
-            "1-2--3---4-5--6---7",
-            "1-401--349---90--88"
-        };
-        for (String input : inputs) {
-            System.out.println(input + " -> " + levelOrder(solution.recoverFromPreorder(input)));
-        }
+    public TreeNode getRoot() {
+        return root;
     }
 }

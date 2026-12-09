@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 class Solution {
@@ -9,104 +10,96 @@ class Solution {
 }
 
 /**
- * Tracks which columns and diagonals are already attacked by placed queens.
- */
-class AttackTracker {
-    private final boolean[] columns;
-    private final boolean[] diagonals;
-    private final boolean[] antiDiagonals;
-    private final int size;
-
-    AttackTracker(int size) {
-        this.size = size;
-        this.columns = new boolean[size];
-        this.diagonals = new boolean[2 * size - 1];
-        this.antiDiagonals = new boolean[2 * size - 1];
-    }
-
-    boolean isSafe(int row, int col) {
-        return !columns[col]
-                && !diagonals[row - col + size - 1]
-                && !antiDiagonals[row + col];
-    }
-
-    void place(int row, int col) {
-        mark(row, col, true);
-    }
-
-    void remove(int row, int col) {
-        mark(row, col, false);
-    }
-
-    private void mark(int row, int col, boolean value) {
-        columns[col] = value;
-        diagonals[row - col + size - 1] = value;
-        antiDiagonals[row + col] = value;
-    }
-}
-
-/**
- * Represents the chessboard, storing the queen column for each row.
+ * Tracks which columns and diagonals are attacked by the queens placed so far.
  */
 class Board {
     private final int size;
-    private final int[] queenColumns;
+    private final int[] queenColumnByRow;
+    private final boolean[] usedColumns;
+    private final boolean[] usedMainDiagonals;
+    private final boolean[] usedAntiDiagonals;
 
     Board(int size) {
         this.size = size;
-        this.queenColumns = new int[size];
+        this.queenColumnByRow = new int[size];
+        this.usedColumns = new boolean[size];
+        this.usedMainDiagonals = new boolean[2 * size - 1];
+        this.usedAntiDiagonals = new boolean[2 * size - 1];
     }
 
-    void setQueen(int row, int col) {
-        queenColumns[row] = col;
+    int getSize() {
+        return size;
+    }
+
+    boolean isSafe(int row, int col) {
+        return !usedColumns[col]
+                && !usedMainDiagonals[mainDiagonalIndex(row, col)]
+                && !usedAntiDiagonals[antiDiagonalIndex(row, col)];
+    }
+
+    void placeQueen(int row, int col) {
+        setOccupied(row, col, true);
+        queenColumnByRow[row] = col;
+    }
+
+    void removeQueen(int row, int col) {
+        setOccupied(row, col, false);
     }
 
     List<String> render() {
         List<String> rows = new ArrayList<>(size);
         for (int row = 0; row < size; row++) {
             char[] line = new char[size];
-            java.util.Arrays.fill(line, '.');
-            line[queenColumns[row]] = 'Q';
+            Arrays.fill(line, '.');
+            line[queenColumnByRow[row]] = 'Q';
             rows.add(new String(line));
         }
         return rows;
     }
+
+    private void setOccupied(int row, int col, boolean occupied) {
+        usedColumns[col] = occupied;
+        usedMainDiagonals[mainDiagonalIndex(row, col)] = occupied;
+        usedAntiDiagonals[antiDiagonalIndex(row, col)] = occupied;
+    }
+
+    private int mainDiagonalIndex(int row, int col) {
+        return row - col + size - 1;
+    }
+
+    private int antiDiagonalIndex(int row, int col) {
+        return row + col;
+    }
 }
 
 /**
- * Solves the N-Queens puzzle using backtracking.
+ * Finds every valid placement using row-by-row backtracking.
  */
 class NQueensSolver {
-    private final int size;
     private final Board board;
-    private final AttackTracker tracker;
     private final List<List<String>> solutions;
 
-    NQueensSolver(int size) {
-        this.size = size;
-        this.board = new Board(size);
-        this.tracker = new AttackTracker(size);
+    NQueensSolver(int n) {
+        this.board = new Board(n);
         this.solutions = new ArrayList<>();
     }
 
     List<List<String>> solve() {
-        backtrack(0);
+        placeFromRow(0);
         return solutions;
     }
 
-    private void backtrack(int row) {
-        if (row == size) {
+    private void placeFromRow(int row) {
+        if (row == board.getSize()) {
             solutions.add(board.render());
             return;
         }
-        for (int col = 0; col < size; col++) {
-            if (!tracker.isSafe(row, col)) {
-                continue;
+        for (int col = 0; col < board.getSize(); col++) {
+            if (board.isSafe(row, col)) {
+                board.placeQueen(row, col);
+                placeFromRow(row + 1);
+                board.removeQueen(row, col);
             }
-            tracker.place(row, col);
-            board.setQueen(row, col);
-            backtrack(row + 1);
-            tracker.remove(row, col);
         }
     }
 }

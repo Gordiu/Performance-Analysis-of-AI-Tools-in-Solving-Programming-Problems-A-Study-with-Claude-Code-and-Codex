@@ -1,29 +1,24 @@
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Deque;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 class Solution {
     public List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList) {
-        WordDictionary dictionary = new WordDictionary(wordList);
+        Dictionary dictionary = new Dictionary(wordList);
         if (!dictionary.contains(endWord)) {
             return new ArrayList<>();
         }
-        DistanceMap distances = new BreadthFirstExplorer(dictionary).explore(beginWord, endWord);
-        return new LadderBuilder(dictionary, distances).build(beginWord, endWord);
+
+        LadderGraph graph = new LevelBfsExplorer(dictionary).explore(beginWord, endWord);
+        return new PathReconstructor(graph).buildPaths(beginWord, endWord);
     }
 }
 
-/** The set of valid words, able to list the words one letter away from a given word. */
-class WordDictionary {
+/**
+ * Holds the set of valid words and generates one-letter neighbours.
+ */
+class Dictionary {
     private final Set<String> words;
 
-    WordDictionary(List<String> wordList) {
+    Dictionary(List<String> wordList) {
         this.words = new HashSet<>(wordList);
     }
 
@@ -31,126 +26,120 @@ class WordDictionary {
         return words.contains(word);
     }
 
+    void remove(Collection<String> toRemove) {
+        words.removeAll(toRemove);
+    }
+
     List<String> neighborsOf(String word) {
         List<String> neighbors = new ArrayList<>();
-        char[] letters = word.toCharArray();
-        for (int i = 0; i < letters.length; i++) {
-            char original = letters[i];
-            for (char letter = 'a'; letter <= 'z'; letter++) {
-                if (letter == original) {
+        char[] chars = word.toCharArray();
+        for (int i = 0; i < chars.length; i++) {
+            char original = chars[i];
+            for (char c = 'a'; c <= 'z'; c++) {
+                if (c == original) {
                     continue;
                 }
-                letters[i] = letter;
-                String candidate = new String(letters);
+                chars[i] = c;
+                String candidate = new String(chars);
                 if (words.contains(candidate)) {
                     neighbors.add(candidate);
                 }
             }
-            letters[i] = original;
+            chars[i] = original;
         }
         return neighbors;
     }
 }
 
-/** Number of transformations needed to reach each word from the begin word. */
-class DistanceMap {
-    private final Map<String, Integer> distances = new HashMap<>();
+/**
+ * Stores, for every reached word, the words on the previous BFS level that lead to it.
+ */
+class LadderGraph {
+    private final Map<String, List<String>> parents = new HashMap<>();
+    private boolean endReached;
 
-    void record(String word, int distance) {
-        distances.put(word, distance);
+    void addEdge(String parent, String child) {
+        parents.computeIfAbsent(child, k -> new ArrayList<>()).add(parent);
     }
 
-    boolean isReached(String word) {
-        return distances.containsKey(word);
+    List<String> parentsOf(String word) {
+        return parents.getOrDefault(word, Collections.emptyList());
     }
 
-    int distanceTo(String word) {
-        return distances.get(word);
+    void markEndReached() {
+        endReached = true;
     }
 
-    /** True when {@code previous} sits exactly one step before {@code word} on a shortest path. */
-    boolean isPredecessor(String previous, String word) {
-        return isReached(previous) && distanceTo(previous) + 1 == distanceTo(word);
-    }
-}
-
-/** Breadth-first search that measures the distance of every word up to the end word's level. */
-class BreadthFirstExplorer {
-    private final WordDictionary dictionary;
-
-    BreadthFirstExplorer(WordDictionary dictionary) {
-        this.dictionary = dictionary;
-    }
-
-    DistanceMap explore(String beginWord, String endWord) {
-        DistanceMap distances = new DistanceMap();
-        Deque<String> queue = new ArrayDeque<>();
-        distances.record(beginWord, 0);
-        queue.add(beginWord);
-
-        while (!queue.isEmpty() && !distances.isReached(endWord)) {
-            for (int remaining = queue.size(); remaining > 0; remaining--) {
-                String word = queue.poll();
-                int nextDistance = distances.distanceTo(word) + 1;
-                for (String neighbor : dictionary.neighborsOf(word)) {
-                    if (!distances.isReached(neighbor)) {
-                        distances.record(neighbor, nextDistance);
-                        queue.add(neighbor);
-                    }
-                }
-            }
-        }
-        return distances;
+    boolean isEndReached() {
+        return endReached;
     }
 }
 
 /**
- * Rebuilds every shortest ladder by walking backwards from the end word, so that only
- * words lying on some shortest path are ever visited.
+ * Explores the word space level by level, recording only shortest-path edges.
  */
-class LadderBuilder {
-    private final WordDictionary dictionary;
-    private final DistanceMap distances;
-    private final List<List<String>> ladders = new ArrayList<>();
-    private final Deque<String> path = new ArrayDeque<>();
+class LevelBfsExplorer {
+    private final Dictionary dictionary;
 
-    LadderBuilder(WordDictionary dictionary, DistanceMap distances) {
+    LevelBfsExplorer(Dictionary dictionary) {
         this.dictionary = dictionary;
-        this.distances = distances;
     }
 
-    List<List<String>> build(String beginWord, String endWord) {
-        if (distances.isReached(endWord)) {
-            path.push(endWord);
-            walkBack(endWord, beginWord);
-            path.pop();
+    LadderGraph explore(String beginWord, String endWord) {
+        LadderGraph graph = new LadderGraph();
+        Set<String> currentLevel = new HashSet<>();
+        currentLevel.add(beginWord);
+        dictionary.remove(currentLevel);
+
+        while (!currentLevel.isEmpty() && !graph.isEndReached()) {
+            Set<String> nextLevel = new HashSet<>();
+            for (String word : currentLevel) {
+                for (String neighbor : dictionary.neighborsOf(word)) {
+                    graph.addEdge(word, neighbor);
+                    nextLevel.add(neighbor);
+                    if (neighbor.equals(endWord)) {
+                        graph.markEndReached();
+                    }
+                }
+            }
+            // Removing after the whole level keeps every shortest-path parent.
+            dictionary.remove(nextLevel);
+            currentLevel = nextLevel;
         }
-        return ladders;
+        return graph;
+    }
+}
+
+/**
+ * Walks the parent links backwards from endWord to enumerate all shortest ladders.
+ */
+class PathReconstructor {
+    private final LadderGraph graph;
+
+    PathReconstructor(LadderGraph graph) {
+        this.graph = graph;
     }
 
-    private void walkBack(String word, String beginWord) {
+    List<List<String>> buildPaths(String beginWord, String endWord) {
+        List<List<String>> result = new ArrayList<>();
+        if (!graph.isEndReached()) {
+            return result;
+        }
+        LinkedList<String> path = new LinkedList<>();
+        path.addFirst(endWord);
+        backtrack(endWord, beginWord, path, result);
+        return result;
+    }
+
+    private void backtrack(String word, String beginWord, LinkedList<String> path, List<List<String>> result) {
         if (word.equals(beginWord)) {
-            ladders.add(new ArrayList<>(path));
+            result.add(new ArrayList<>(path));
             return;
         }
-        for (String previous : predecessorsOf(word, beginWord)) {
-            path.push(previous);
-            walkBack(previous, beginWord);
-            path.pop();
+        for (String parent : graph.parentsOf(word)) {
+            path.addFirst(parent);
+            backtrack(parent, beginWord, path, result);
+            path.removeFirst();
         }
-    }
-
-    private List<String> predecessorsOf(String word, String beginWord) {
-        // beginWord may be absent from the dictionary, so it is checked separately.
-        if (distances.distanceTo(word) == 1) {
-            return Collections.singletonList(beginWord);
-        }
-        List<String> predecessors = new ArrayList<>();
-        for (String neighbor : dictionary.neighborsOf(word)) {
-            if (distances.isPredecessor(neighbor, word)) {
-                predecessors.add(neighbor);
-            }
-        }
-        return predecessors;
     }
 }

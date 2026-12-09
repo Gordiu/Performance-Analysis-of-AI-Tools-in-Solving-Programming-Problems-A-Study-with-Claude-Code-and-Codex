@@ -1,122 +1,122 @@
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-class TreeNode {
-    int val;
-    TreeNode left;
-    TreeNode right;
-
-    TreeNode() {}
-
-    TreeNode(int val) {
-        this.val = val;
-    }
-
-    TreeNode(int val, TreeNode left, TreeNode right) {
-        this.val = val;
-        this.left = left;
-        this.right = right;
-    }
-}
-
-/** Reads a dash-annotated preorder traversal with one-token lookahead. */
-class TraversalReader {
-    private final String text;
-    private int pos = 0;
-
-    TraversalReader(String text) {
-        this.text = text;
-    }
-
-    boolean hasMore() {
-        return pos < text.length();
-    }
-
-    /** Depth of the upcoming node (count of dashes), without consuming anything. */
-    int peekDepth() {
-        int p = pos;
-        while (p < text.length() && text.charAt(p) == '-') {
-            p++;
-        }
-        return p - pos;
-    }
-
-    /** Consumes the dashes and digits of the next node and returns its value. */
-    int readValue() {
-        while (pos < text.length() && text.charAt(pos) == '-') {
-            pos++;
-        }
-        int value = 0;
-        while (pos < text.length() && Character.isDigit(text.charAt(pos))) {
-            value = value * 10 + (text.charAt(pos) - '0');
-            pos++;
-        }
-        return value;
-    }
-}
-
-/** Rebuilds a binary tree recursively: each node claims the following deeper nodes as children. */
-class PreorderTreeBuilder {
-    private final TraversalReader reader;
-
-    PreorderTreeBuilder(String traversal) {
-        this.reader = new TraversalReader(traversal);
-    }
-
-    TreeNode build() {
-        return buildNode(0);
-    }
-
-    private TreeNode buildNode(int depth) {
-        TreeNode node = new TreeNode(reader.readValue());
-        if (reader.hasMore() && reader.peekDepth() == depth + 1) {
-            node.left = buildNode(depth + 1);
-        }
-        if (reader.hasMore() && reader.peekDepth() == depth + 1) {
-            node.right = buildNode(depth + 1);
-        }
-        return node;
-    }
-}
-
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
     public TreeNode recoverFromPreorder(String traversal) {
-        return new PreorderTreeBuilder(traversal).build();
+        TraversalParser parser = new TraversalParser(traversal);
+        TreeBuilder builder = new TreeBuilder();
+
+        while (parser.hasNext()) {
+            builder.add(parser.next());
+        }
+
+        return builder.getRoot();
     }
 
-    /** Level-order serialization in LeetCode format (trailing nulls trimmed). */
-    static String serialize(TreeNode root) {
-        List<String> out = new ArrayList<>();
-        Queue<TreeNode> queue = new LinkedList<>();
-        queue.add(root);
-        while (!queue.isEmpty()) {
-            TreeNode node = queue.poll();
-            if (node == null) {
-                out.add("null");
-                continue;
+    /** A single entry of the traversal: a node value and its depth. */
+    private static final class NodeToken {
+        private final int depth;
+        private final int value;
+
+        NodeToken(int depth, int value) {
+            this.depth = depth;
+            this.value = value;
+        }
+
+        int getDepth() {
+            return depth;
+        }
+
+        int getValue() {
+            return value;
+        }
+    }
+
+    /** Reads the traversal string and produces NodeTokens sequentially. */
+    private static final class TraversalParser {
+        private final String input;
+        private int position;
+
+        TraversalParser(String input) {
+            this.input = input;
+            this.position = 0;
+        }
+
+        boolean hasNext() {
+            return position < input.length();
+        }
+
+        NodeToken next() {
+            int depth = readDashes();
+            int value = readNumber();
+            return new NodeToken(depth, value);
+        }
+
+        private int readDashes() {
+            int count = 0;
+            while (position < input.length() && input.charAt(position) == '-') {
+                count++;
+                position++;
             }
-            out.add(String.valueOf(node.val));
-            queue.add(node.left);
-            queue.add(node.right);
+            return count;
         }
-        int end = out.size();
-        while (end > 0 && out.get(end - 1).equals("null")) {
-            end--;
+
+        private int readNumber() {
+            int number = 0;
+            while (position < input.length() && Character.isDigit(input.charAt(position))) {
+                number = number * 10 + (input.charAt(position) - '0');
+                position++;
+            }
+            return number;
         }
-        return out.subList(0, end).toString().replace(" ", "");
     }
 
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        String[] inputs = {
-            "1-2--3--4-5--6--7",
-            "1-2--3---4-5--6---7",
-            "1-401--349---90--88"
-        };
-        for (String input : inputs) {
-            System.out.println(input + " -> " + serialize(solution.recoverFromPreorder(input)));
+    /** Builds the tree incrementally, keeping the current root-to-node path on a stack. */
+    private static final class TreeBuilder {
+        private final Deque<TreeNode> path = new ArrayDeque<>();
+        private TreeNode root;
+
+        void add(NodeToken token) {
+            TreeNode node = new TreeNode(token.getValue());
+
+            while (path.size() > token.getDepth()) {
+                path.pop();
+            }
+
+            if (path.isEmpty()) {
+                root = node;
+            } else {
+                attachToParent(path.peek(), node);
+            }
+
+            path.push(node);
+        }
+
+        private void attachToParent(TreeNode parent, TreeNode child) {
+            if (parent.left == null) {
+                parent.left = child;
+            } else {
+                parent.right = child;
+            }
+        }
+
+        TreeNode getRoot() {
+            return root;
         }
     }
 }

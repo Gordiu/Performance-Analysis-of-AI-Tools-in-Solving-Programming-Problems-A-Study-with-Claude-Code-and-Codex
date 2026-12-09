@@ -1,125 +1,140 @@
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Queue;
 import java.util.Set;
 
-public class Solution {
-
+class Solution {
     public List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList) {
-        WordGraph graph = new WordGraph(beginWord, endWord, wordList);
-        if (!graph.isEndReachable()) {
+        Dictionary dictionary = new Dictionary(wordList);
+        if (!dictionary.contains(endWord)) {
             return new ArrayList<>();
         }
-        return new PathBuilder(graph, beginWord, endWord).buildAll();
+        LadderGraph graph = new LadderGraphBuilder(dictionary).build(beginWord, endWord);
+        return new PathCollector(graph).collect(beginWord, endWord);
+    }
+}
+
+class Dictionary {
+    private final Set<String> words;
+
+    Dictionary(List<String> wordList) {
+        this.words = new HashSet<>(wordList);
     }
 
-    /** Builds the shortest-path DAG via BFS, storing each word's BFS level and its predecessors. */
-    static class WordGraph {
-        private final Set<String> dictionary;
-        private final Map<String, Integer> distance = new HashMap<>();
-        private final Map<String, List<String>> parents = new HashMap<>();
-        private final String endWord;
+    boolean contains(String word) {
+        return words.contains(word);
+    }
 
-        WordGraph(String beginWord, String endWord, List<String> wordList) {
-            this.endWord = endWord;
-            this.dictionary = new HashSet<>(wordList);
-            if (dictionary.contains(endWord)) {
-                bfs(beginWord);
+    void remove(String word) {
+        words.remove(word);
+    }
+
+    List<String> neighborsOf(String word) {
+        List<String> neighbors = new ArrayList<>();
+        char[] chars = word.toCharArray();
+        for (int i = 0; i < chars.length; i++) {
+            char original = chars[i];
+            for (char c = 'a'; c <= 'z'; c++) {
+                if (c == original) {
+                    continue;
+                }
+                chars[i] = c;
+                String candidate = new String(chars);
+                if (words.contains(candidate)) {
+                    neighbors.add(candidate);
+                }
             }
+            chars[i] = original;
         }
+        return neighbors;
+    }
+}
 
-        boolean isEndReachable() {
-            return distance.containsKey(endWord);
-        }
+class LadderGraph {
+    private final Map<String, List<String>> parents = new HashMap<>();
+    private boolean endReached;
 
-        List<String> parentsOf(String word) {
-            return parents.getOrDefault(word, Collections.emptyList());
-        }
+    void addParent(String child, String parent) {
+        parents.computeIfAbsent(child, k -> new ArrayList<>()).add(parent);
+    }
 
-        private void bfs(String beginWord) {
-            Queue<String> queue = new LinkedList<>();
-            queue.add(beginWord);
-            distance.put(beginWord, 0);
+    List<String> parentsOf(String word) {
+        return parents.getOrDefault(word, Collections.emptyList());
+    }
 
-            while (!queue.isEmpty() && !distance.containsKey(endWord)) {
-                int size = queue.size();
-                for (int i = 0; i < size; i++) {
-                    String word = queue.poll();
-                    int nextLevel = distance.get(word) + 1;
-                    for (String next : neighbors(word)) {
-                        Integer known = distance.get(next);
-                        if (known == null) {
-                            distance.put(next, nextLevel);
-                            parents.computeIfAbsent(next, k -> new ArrayList<>()).add(word);
-                            queue.add(next);
-                        } else if (known == nextLevel) {
-                            parents.get(next).add(word);
-                        }
+    void markEndReached() {
+        endReached = true;
+    }
+
+    boolean isEndReached() {
+        return endReached;
+    }
+}
+
+class LadderGraphBuilder {
+    private final Dictionary dictionary;
+
+    LadderGraphBuilder(Dictionary dictionary) {
+        this.dictionary = dictionary;
+    }
+
+    LadderGraph build(String beginWord, String endWord) {
+        LadderGraph graph = new LadderGraph();
+        Set<String> currentLevel = new HashSet<>();
+        currentLevel.add(beginWord);
+        dictionary.remove(beginWord);
+
+        while (!currentLevel.isEmpty() && !graph.isEndReached()) {
+            Set<String> nextLevel = new HashSet<>();
+            for (String word : currentLevel) {
+                for (String neighbor : dictionary.neighborsOf(word)) {
+                    nextLevel.add(neighbor);
+                    graph.addParent(neighbor, word);
+                    if (neighbor.equals(endWord)) {
+                        graph.markEndReached();
                     }
                 }
             }
-        }
-
-        private List<String> neighbors(String word) {
-            List<String> result = new ArrayList<>();
-            char[] chars = word.toCharArray();
-            for (int i = 0; i < chars.length; i++) {
-                char original = chars[i];
-                for (char c = 'a'; c <= 'z'; c++) {
-                    if (c == original) continue;
-                    chars[i] = c;
-                    String candidate = new String(chars);
-                    if (dictionary.contains(candidate)) {
-                        result.add(candidate);
-                    }
-                }
-                chars[i] = original;
+            for (String word : nextLevel) {
+                dictionary.remove(word);
             }
-            return result;
+            currentLevel = nextLevel;
         }
+        return graph;
+    }
+}
+
+class PathCollector {
+    private final LadderGraph graph;
+    private final List<List<String>> results = new ArrayList<>();
+
+    PathCollector(LadderGraph graph) {
+        this.graph = graph;
     }
 
-    /** Backtracks from endWord to beginWord over the predecessor graph to enumerate all shortest paths. */
-    static class PathBuilder {
-        private final WordGraph graph;
-        private final String beginWord;
-        private final String endWord;
-        private final List<List<String>> paths = new ArrayList<>();
-        private final LinkedList<String> current = new LinkedList<>();
-
-        PathBuilder(WordGraph graph, String beginWord, String endWord) {
-            this.graph = graph;
-            this.beginWord = beginWord;
-            this.endWord = endWord;
+    List<List<String>> collect(String beginWord, String endWord) {
+        if (!graph.isEndReached()) {
+            return results;
         }
-
-        List<List<String>> buildAll() {
-            backtrack(endWord);
-            return paths;
-        }
-
-        private void backtrack(String word) {
-            current.addFirst(word);
-            if (word.equals(beginWord)) {
-                paths.add(new ArrayList<>(current));
-            } else {
-                for (String parent : graph.parentsOf(word)) {
-                    backtrack(parent);
-                }
-            }
-            current.removeFirst();
-        }
+        LinkedList<String> path = new LinkedList<>();
+        path.addFirst(endWord);
+        backtrack(endWord, beginWord, path);
+        return results;
     }
 
-    public static void main(String[] args) {
-        Solution s = new Solution();
-        System.out.println(s.findLadders("hit", "cog", Arrays.asList("hot", "dot", "dog", "lot", "log", "cog")));
-        System.out.println(s.findLadders("hit", "cog", Arrays.asList("hot", "dot", "dog", "lot", "log")));
+    private void backtrack(String word, String beginWord, LinkedList<String> path) {
+        if (word.equals(beginWord)) {
+            results.add(new ArrayList<>(path));
+            return;
+        }
+        for (String parent : graph.parentsOf(word)) {
+            path.addFirst(parent);
+            backtrack(parent, beginWord, path);
+            path.removeFirst();
+        }
     }
 }

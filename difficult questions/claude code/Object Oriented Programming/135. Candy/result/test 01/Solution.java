@@ -1,39 +1,64 @@
-import java.util.Arrays;
+class Solution {
+    public int candy(int[] ratings) {
+        ChildLine line = new ChildLine(ratings);
+        CandyDistributor distributor = new CandyDistributor(line);
+        return distributor.minimumCandies();
+    }
+}
 
-/**
- * Distributes candies to children in a line according to their ratings.
- * Rules: every child gets at least one candy, and a child with a higher
- * rating than a neighbor gets more candies than that neighbor.
- */
-class CandyDistributor {
+class ChildLine {
     private final int[] ratings;
+
+    ChildLine(int[] ratings) {
+        this.ratings = ratings;
+    }
+
+    int size() {
+        return ratings.length;
+    }
+
+    boolean ratedHigherThanLeft(int index) {
+        return index > 0 && ratings[index] > ratings[index - 1];
+    }
+
+    boolean ratedHigherThanRight(int index) {
+        return index < ratings.length - 1 && ratings[index] > ratings[index + 1];
+    }
+}
+
+class CandyDistributor {
+    private final ChildLine line;
     private final int[] candies;
 
-    CandyDistributor(int[] ratings) {
-        this.ratings = ratings;
-        this.candies = new int[ratings.length];
-        Arrays.fill(this.candies, 1);
+    CandyDistributor(ChildLine line) {
+        this.line = line;
+        this.candies = new int[line.size()];
     }
 
     int minimumCandies() {
-        distributeLeftToRight();
-        distributeRightToLeft();
+        giveEachChildOneCandy();
+        satisfyLeftNeighbors();
+        satisfyRightNeighbors();
         return totalCandies();
     }
 
-    // Satisfies the constraint against the left neighbor.
-    private void distributeLeftToRight() {
-        for (int i = 1; i < ratings.length; i++) {
-            if (ratings[i] > ratings[i - 1]) {
+    private void giveEachChildOneCandy() {
+        for (int i = 0; i < candies.length; i++) {
+            candies[i] = 1;
+        }
+    }
+
+    private void satisfyLeftNeighbors() {
+        for (int i = 1; i < candies.length; i++) {
+            if (line.ratedHigherThanLeft(i)) {
                 candies[i] = candies[i - 1] + 1;
             }
         }
     }
 
-    // Satisfies the constraint against the right neighbor without breaking the left one.
-    private void distributeRightToLeft() {
-        for (int i = ratings.length - 2; i >= 0; i--) {
-            if (ratings[i] > ratings[i + 1]) {
+    private void satisfyRightNeighbors() {
+        for (int i = candies.length - 2; i >= 0; i--) {
+            if (line.ratedHigherThanRight(i)) {
                 candies[i] = Math.max(candies[i], candies[i + 1] + 1);
             }
         }
@@ -41,21 +66,9 @@ class CandyDistributor {
 
     private int totalCandies() {
         int total = 0;
-        for (int c : candies) {
-            total += c;
+        for (int count : candies) {
+            total += count;
         }
         return total;
-    }
-}
-
-public class Solution {
-    public int candy(int[] ratings) {
-        return new CandyDistributor(ratings).minimumCandies();
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        System.out.println(solution.candy(new int[]{1, 0, 2})); // 5
-        System.out.println(solution.candy(new int[]{1, 2, 2})); // 4
     }
 }

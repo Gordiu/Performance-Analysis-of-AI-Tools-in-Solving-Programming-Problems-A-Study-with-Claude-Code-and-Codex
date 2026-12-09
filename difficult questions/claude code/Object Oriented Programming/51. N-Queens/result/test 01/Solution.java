@@ -1,100 +1,89 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Solution {
+class Solution {
     public List<List<String>> solveNQueens(int n) {
-        ChessBoard board = new ChessBoard(n);
-        NQueensSolver solver = new NQueensSolver(board);
+        NQueensSolver solver = new NQueensSolver(n);
         return solver.solve();
     }
+}
 
-    /**
-     * Represents the n x n chessboard and keeps track of which columns and
-     * diagonals are currently attacked, so safety checks are O(1).
-     */
-    private static final class ChessBoard {
-        private final int size;
-        private final char[][] grid;
-        private final boolean[] attackedColumns;
-        private final boolean[] attackedAscendingDiagonals;
-        private final boolean[] attackedDescendingDiagonals;
+class Board {
+    private final int size;
+    private final int[] queenColumns;
+    private final boolean[] usedColumns;
+    private final boolean[] usedDiagonals;
+    private final boolean[] usedAntiDiagonals;
 
-        ChessBoard(int size) {
-            this.size = size;
-            this.grid = new char[size][size];
-            for (char[] row : grid) {
-                java.util.Arrays.fill(row, '.');
-            }
-            this.attackedColumns = new boolean[size];
-            this.attackedAscendingDiagonals = new boolean[2 * size - 1];
-            this.attackedDescendingDiagonals = new boolean[2 * size - 1];
-        }
-
-        int getSize() {
-            return size;
-        }
-
-        boolean isSafe(int row, int column) {
-            int ascending = row + column;
-            int descending = row - column + size - 1;
-            return !attackedColumns[column]
-                    && !attackedAscendingDiagonals[ascending]
-                    && !attackedDescendingDiagonals[descending];
-        }
-
-        void placeQueen(int row, int column) {
-            grid[row][column] = 'Q';
-            attackedColumns[column] = true;
-            attackedAscendingDiagonals[row + column] = true;
-            attackedDescendingDiagonals[row - column + size - 1] = true;
-        }
-
-        void removeQueen(int row, int column) {
-            grid[row][column] = '.';
-            attackedColumns[column] = false;
-            attackedAscendingDiagonals[row + column] = false;
-            attackedDescendingDiagonals[row - column + size - 1] = false;
-        }
-
-        List<String> snapshot() {
-            List<String> rows = new ArrayList<>(size);
-            for (char[] row : grid) {
-                rows.add(new String(row));
-            }
-            return rows;
-        }
+    Board(int size) {
+        this.size = size;
+        this.queenColumns = new int[size];
+        this.usedColumns = new boolean[size];
+        this.usedDiagonals = new boolean[2 * size - 1];
+        this.usedAntiDiagonals = new boolean[2 * size - 1];
     }
 
-    /**
-     * Performs the backtracking search over a ChessBoard, placing one queen
-     * per row and recording every complete, valid configuration found.
-     */
-    private static final class NQueensSolver {
-        private final ChessBoard board;
-        private final List<List<String>> solutions = new ArrayList<>();
+    int getSize() {
+        return size;
+    }
 
-        NQueensSolver(ChessBoard board) {
-            this.board = board;
+    boolean isSafe(int row, int col) {
+        return !usedColumns[col]
+                && !usedDiagonals[row - col + size - 1]
+                && !usedAntiDiagonals[row + col];
+    }
+
+    void placeQueen(int row, int col) {
+        setOccupied(row, col, true);
+        queenColumns[row] = col;
+    }
+
+    void removeQueen(int row, int col) {
+        setOccupied(row, col, false);
+    }
+
+    private void setOccupied(int row, int col, boolean value) {
+        usedColumns[col] = value;
+        usedDiagonals[row - col + size - 1] = value;
+        usedAntiDiagonals[row + col] = value;
+    }
+
+    List<String> toStringList() {
+        List<String> rows = new ArrayList<>(size);
+        for (int row = 0; row < size; row++) {
+            char[] line = new char[size];
+            java.util.Arrays.fill(line, '.');
+            line[queenColumns[row]] = 'Q';
+            rows.add(new String(line));
         }
+        return rows;
+    }
+}
 
-        List<List<String>> solve() {
-            backtrack(0);
-            return solutions;
+class NQueensSolver {
+    private final Board board;
+    private final List<List<String>> solutions;
+
+    NQueensSolver(int n) {
+        this.board = new Board(n);
+        this.solutions = new ArrayList<>();
+    }
+
+    List<List<String>> solve() {
+        placeFromRow(0);
+        return solutions;
+    }
+
+    private void placeFromRow(int row) {
+        if (row == board.getSize()) {
+            solutions.add(board.toStringList());
+            return;
         }
-
-        private void backtrack(int row) {
-            if (row == board.getSize()) {
-                solutions.add(board.snapshot());
-                return;
-            }
-
-            for (int column = 0; column < board.getSize(); column++) {
-                if (!board.isSafe(row, column)) {
-                    continue;
-                }
-                board.placeQueen(row, column);
-                backtrack(row + 1);
-                board.removeQueen(row, column);
+        for (int col = 0; col < board.getSize(); col++) {
+            if (board.isSafe(row, col)) {
+                board.placeQueen(row, col);
+                placeFromRow(row + 1);
+                board.removeQueen(row, col);
             }
         }
     }

@@ -4,58 +4,62 @@ import java.util.List;
 
 class Solution {
     public List<List<String>> solveNQueens(int n) {
-        return new NQueensSolver(n).solve();
+        NQueensSolver solver = new NQueensSolver(n);
+        return solver.solve();
     }
 }
 
 /**
- * Bitmask-based record of the columns and diagonals attacked by placed queens.
- */
-class Attacks {
-    private final int columns;
-    private final int diagonals;
-    private final int antiDiagonals;
-
-    Attacks(int columns, int diagonals, int antiDiagonals) {
-        this.columns = columns;
-        this.diagonals = diagonals;
-        this.antiDiagonals = antiDiagonals;
-    }
-
-    int freePositions(int fullMask) {
-        return fullMask & ~(columns | diagonals | antiDiagonals);
-    }
-
-    Attacks withQueenAt(int bit) {
-        return new Attacks(
-                columns | bit,
-                (diagonals | bit) << 1,
-                (antiDiagonals | bit) >> 1);
-    }
-}
-
-/**
- * Chessboard that remembers the queen column of each row and renders itself.
+ * Represents the chessboard and tracks which columns and diagonals are under attack.
  */
 class Board {
     private final int size;
-    private final int[] queenColumns;
+    private final int[] queenColumnByRow;
+    private final boolean[] columns;
+    private final boolean[] mainDiagonals;
+    private final boolean[] antiDiagonals;
 
     Board(int size) {
         this.size = size;
-        this.queenColumns = new int[size];
+        this.queenColumnByRow = new int[size];
+        this.columns = new boolean[size];
+        this.mainDiagonals = new boolean[2 * size - 1];
+        this.antiDiagonals = new boolean[2 * size - 1];
+        Arrays.fill(queenColumnByRow, -1);
+    }
+
+    int getSize() {
+        return size;
+    }
+
+    boolean isSafe(int row, int col) {
+        return !columns[col]
+                && !mainDiagonals[row - col + size - 1]
+                && !antiDiagonals[row + col];
     }
 
     void placeQueen(int row, int col) {
-        queenColumns[row] = col;
+        setOccupied(row, col, true);
+        queenColumnByRow[row] = col;
     }
 
-    List<String> render() {
+    void removeQueen(int row, int col) {
+        setOccupied(row, col, false);
+        queenColumnByRow[row] = -1;
+    }
+
+    private void setOccupied(int row, int col, boolean occupied) {
+        columns[col] = occupied;
+        mainDiagonals[row - col + size - 1] = occupied;
+        antiDiagonals[row + col] = occupied;
+    }
+
+    List<String> toRepresentation() {
         List<String> rows = new ArrayList<>(size);
         for (int row = 0; row < size; row++) {
             char[] line = new char[size];
             Arrays.fill(line, '.');
-            line[queenColumns[row]] = 'Q';
+            line[queenColumnByRow[row]] = 'Q';
             rows.add(new String(line));
         }
         return rows;
@@ -63,36 +67,33 @@ class Board {
 }
 
 /**
- * Solves the N-Queens puzzle by backtracking over rows.
+ * Finds all valid queen placements using backtracking, one row at a time.
  */
 class NQueensSolver {
-    private final int size;
-    private final int fullMask;
     private final Board board;
-    private final List<List<String>> solutions = new ArrayList<>();
+    private final List<List<String>> solutions;
 
-    NQueensSolver(int size) {
-        this.size = size;
-        this.fullMask = (1 << size) - 1;
-        this.board = new Board(size);
+    NQueensSolver(int n) {
+        this.board = new Board(n);
+        this.solutions = new ArrayList<>();
     }
 
     List<List<String>> solve() {
-        placeRow(0, new Attacks(0, 0, 0));
+        placeFromRow(0);
         return solutions;
     }
 
-    private void placeRow(int row, Attacks attacks) {
-        if (row == size) {
-            solutions.add(board.render());
+    private void placeFromRow(int row) {
+        if (row == board.getSize()) {
+            solutions.add(board.toRepresentation());
             return;
         }
-        int free = attacks.freePositions(fullMask);
-        while (free != 0) {
-            int bit = free & -free;
-            free ^= bit;
-            board.placeQueen(row, Integer.numberOfTrailingZeros(bit));
-            placeRow(row + 1, attacks.withQueenAt(bit));
+        for (int col = 0; col < board.getSize(); col++) {
+            if (board.isSafe(row, col)) {
+                board.placeQueen(row, col);
+                placeFromRow(row + 1);
+                board.removeQueen(row, col);
+            }
         }
     }
 }

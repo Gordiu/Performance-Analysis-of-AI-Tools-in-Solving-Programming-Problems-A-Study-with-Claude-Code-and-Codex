@@ -1,60 +1,56 @@
-/**
- * Models a trader whose state evolves day by day.
- * Each field holds the best cash balance achievable in a given phase.
- */
-class Trader {
-    private int firstBuy;
-    private int firstSell;
-    private int secondBuy;
-    private int secondSell;
-
-    Trader() {
-        firstBuy = Integer.MIN_VALUE;
-        secondBuy = Integer.MIN_VALUE;
-        firstSell = 0;
-        secondSell = 0;
-    }
-
-    void observe(int price) {
-        firstBuy = Math.max(firstBuy, -price);
-        firstSell = Math.max(firstSell, firstBuy + price);
-        secondBuy = Math.max(secondBuy, firstSell - price);
-        secondSell = Math.max(secondSell, secondBuy + price);
-    }
-
-    int getMaxProfit() {
-        return secondSell;
-    }
-}
-
-/**
- * Computes the maximum profit with at most two transactions.
- */
-class ProfitCalculator {
-    private final int[] prices;
-
-    ProfitCalculator(int[] prices) {
-        this.prices = prices;
-    }
-
-    int calculate() {
-        Trader trader = new Trader();
-        for (int price : prices) {
-            trader.observe(price);
-        }
-        return trader.getMaxProfit();
-    }
-}
-
 class Solution {
+    private static final int MAX_TRANSACTIONS = 2;
+
     public int maxProfit(int[] prices) {
-        return new ProfitCalculator(prices).calculate();
+        TradingStrategy strategy = new TradingStrategy(MAX_TRANSACTIONS);
+        for (int price : prices) {
+            strategy.processDay(price);
+        }
+        return strategy.getMaxProfit();
+    }
+}
+
+/**
+ * Represents the best balance achievable for one transaction slot:
+ * the balance after buying (holding) and after selling (not holding).
+ */
+class Transaction {
+    private int holdingBalance = Integer.MIN_VALUE;
+    private int soldBalance = 0;
+
+    public void update(int price, int previousSoldBalance) {
+        holdingBalance = Math.max(holdingBalance, previousSoldBalance - price);
+        soldBalance = Math.max(soldBalance, holdingBalance + price);
     }
 
-    public static void main(String[] args) {
-        Solution s = new Solution();
-        System.out.println(s.maxProfit(new int[]{3, 3, 5, 0, 0, 3, 1, 4})); // 6
-        System.out.println(s.maxProfit(new int[]{1, 2, 3, 4, 5}));          // 4
-        System.out.println(s.maxProfit(new int[]{7, 6, 4, 3, 1}));          // 0
+    public int getSoldBalance() {
+        return soldBalance;
+    }
+}
+
+/**
+ * Chains a fixed number of transactions, where each one starts
+ * from the profit already realized by the previous one.
+ */
+class TradingStrategy {
+    private final Transaction[] transactions;
+
+    public TradingStrategy(int maxTransactions) {
+        transactions = new Transaction[maxTransactions];
+        for (int i = 0; i < maxTransactions; i++) {
+            transactions[i] = new Transaction();
+        }
+    }
+
+    public void processDay(int price) {
+        int previousSoldBalance = 0;
+        for (Transaction transaction : transactions) {
+            transaction.update(price, previousSoldBalance);
+            previousSoldBalance = transaction.getSoldBalance();
+        }
+    }
+
+    public int getMaxProfit() {
+        return transactions[transactions.length - 1].getSoldBalance();
     }
 }

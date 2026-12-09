@@ -1,56 +1,55 @@
-public class Solution {
+class Solution {
     public int maxProfit(int[] prices) {
-        TradingStrategy strategy = new TradingStrategy(2);
+        Trader trader = new Trader(2);
         for (int price : prices) {
-            strategy.observe(price);
+            trader.processDay(price);
         }
-        return strategy.getMaxProfit();
+        return trader.getBestProfit();
+    }
+}
+
+/**
+ * Represents one buy/sell transaction. Keeps the best balance achievable
+ * while holding the stock and after selling it, building on the profit
+ * obtained by the previous transactions.
+ */
+class Transaction {
+    private int holding = Integer.MIN_VALUE;
+    private int sold = 0;
+
+    public void update(int price, int previousProfit) {
+        holding = Math.max(holding, previousProfit - price);
+        sold = Math.max(sold, holding + price);
     }
 
-    /**
-     * A single transaction slot (one buy followed by one sell). It tracks the
-     * best cash balance while holding the stock and after selling it, given
-     * the profit already secured by the previous transaction.
-     */
-    private static final class Transaction {
-        private int balanceAfterBuy = Integer.MIN_VALUE;
-        private int balanceAfterSell = 0;
+    public int getProfit() {
+        return sold;
+    }
+}
 
-        void update(int price, int profitBeforeThisTransaction) {
-            balanceAfterBuy = Math.max(balanceAfterBuy, profitBeforeThisTransaction - price);
-            balanceAfterSell = Math.max(balanceAfterSell, balanceAfterBuy + price);
-        }
+/**
+ * Manages a limited number of sequential transactions and feeds each
+ * day's price through them in order.
+ */
+class Trader {
+    private final Transaction[] transactions;
 
-        int getProfit() {
-            return balanceAfterSell;
+    public Trader(int maxTransactions) {
+        transactions = new Transaction[maxTransactions];
+        for (int i = 0; i < maxTransactions; i++) {
+            transactions[i] = new Transaction();
         }
     }
 
-    /**
-     * Chains a fixed number of transactions together and feeds each daily
-     * price through them in order, so that transaction k builds upon the
-     * profit of transaction k-1.
-     */
-    private static final class TradingStrategy {
-        private final Transaction[] transactions;
-
-        TradingStrategy(int maxTransactions) {
-            this.transactions = new Transaction[maxTransactions];
-            for (int i = 0; i < maxTransactions; i++) {
-                transactions[i] = new Transaction();
-            }
+    public void processDay(int price) {
+        int previousProfit = 0;
+        for (Transaction transaction : transactions) {
+            transaction.update(price, previousProfit);
+            previousProfit = transaction.getProfit();
         }
+    }
 
-        void observe(int price) {
-            int previousProfit = 0;
-            for (Transaction transaction : transactions) {
-                transaction.update(price, previousProfit);
-                previousProfit = transaction.getProfit();
-            }
-        }
-
-        int getMaxProfit() {
-            return transactions[transactions.length - 1].getProfit();
-        }
+    public int getBestProfit() {
+        return transactions[transactions.length - 1].getProfit();
     }
 }

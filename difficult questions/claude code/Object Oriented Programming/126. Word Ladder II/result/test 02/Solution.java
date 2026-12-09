@@ -1,122 +1,143 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/**
- * 126. Word Ladder II - Object-Oriented solution.
- *
- * Strategy: a BFS builds a "parents" graph restricted to shortest paths,
- * then a DFS walks back from endWord to beginWord to collect every path.
- */
-public class Solution {
-
+class Solution {
     public List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList) {
-        WordGraph graph = new WordGraph(beginWord, endWord, wordList);
-        return new LadderFinder(graph).findAll();
+        WordLadderSolver solver = new WordLadderSolver(new WordDictionary(wordList));
+        return solver.solve(beginWord, endWord);
+    }
+}
+
+class WordDictionary {
+    private final Set<String> unvisited;
+
+    WordDictionary(List<String> words) {
+        this.unvisited = new HashSet<>(words);
     }
 
-    /** Holds the dictionary and knows how to generate neighbours of a word. */
-    static class WordGraph {
-        private final String beginWord;
-        private final String endWord;
-        private final Set<String> dictionary;
+    boolean contains(String word) {
+        return unvisited.contains(word);
+    }
 
-        WordGraph(String beginWord, String endWord, List<String> wordList) {
-            this.beginWord = beginWord;
-            this.endWord = endWord;
-            this.dictionary = new HashSet<>(wordList);
+    void markVisited(Set<String> words) {
+        unvisited.removeAll(words);
+    }
+
+    void markVisited(String word) {
+        unvisited.remove(word);
+    }
+
+    List<String> adjacentWords(String word) {
+        List<String> result = new ArrayList<>();
+        char[] letters = word.toCharArray();
+        for (int i = 0; i < letters.length; i++) {
+            char saved = letters[i];
+            for (char c = 'a'; c <= 'z'; c++) {
+                if (c == saved) {
+                    continue;
+                }
+                letters[i] = c;
+                String candidate = String.valueOf(letters);
+                if (unvisited.contains(candidate)) {
+                    result.add(candidate);
+                }
+            }
+            letters[i] = saved;
         }
+        return result;
+    }
+}
 
-        String getBeginWord() { return beginWord; }
+class PredecessorMap {
+    private final Map<String, List<String>> predecessors = new HashMap<>();
 
-        String getEndWord() { return endWord; }
+    void link(String from, String to) {
+        predecessors.computeIfAbsent(to, k -> new ArrayList<>()).add(from);
+    }
 
-        boolean isReachable() { return dictionary.contains(endWord); }
+    List<String> of(String word) {
+        return predecessors.getOrDefault(word, Collections.emptyList());
+    }
+}
 
-        boolean contains(String word) { return dictionary.contains(word); }
+class WordLadderSolver {
+    private final WordDictionary dictionary;
+    private final PredecessorMap predecessors = new PredecessorMap();
 
-        /** All dictionary words that differ from {@code word} by exactly one letter. */
-        List<String> neighbours(String word) {
-            List<String> result = new ArrayList<>();
-            char[] chars = word.toCharArray();
-            for (int i = 0; i < chars.length; i++) {
-                char original = chars[i];
-                for (char c = 'a'; c <= 'z'; c++) {
-                    if (c == original) continue;
-                    chars[i] = c;
-                    String candidate = new String(chars);
-                    if (dictionary.contains(candidate)) {
-                        result.add(candidate);
+    WordLadderSolver(WordDictionary dictionary) {
+        this.dictionary = dictionary;
+    }
+
+    List<List<String>> solve(String beginWord, String endWord) {
+        if (!dictionary.contains(endWord)) {
+            return new ArrayList<>();
+        }
+        if (!exploreLevels(beginWord, endWord)) {
+            return new ArrayList<>();
+        }
+        return new PathBuilder(predecessors, beginWord).buildAllPathsTo(endWord);
+    }
+
+    private boolean exploreLevels(String beginWord, String endWord) {
+        Set<String> frontier = new HashSet<>();
+        frontier.add(beginWord);
+        dictionary.markVisited(beginWord);
+
+        while (!frontier.isEmpty()) {
+            Set<String> next = new HashSet<>();
+            boolean found = false;
+            for (String word : frontier) {
+                for (String neighbor : dictionary.adjacentWords(word)) {
+                    predecessors.link(word, neighbor);
+                    next.add(neighbor);
+                    if (neighbor.equals(endWord)) {
+                        found = true;
                     }
                 }
-                chars[i] = original;
             }
-            return result;
+            if (found) {
+                return true;
+            }
+            dictionary.markVisited(next);
+            frontier = next;
         }
+        return false;
+    }
+}
+
+class PathBuilder {
+    private final PredecessorMap predecessors;
+    private final String beginWord;
+    private final List<List<String>> paths = new ArrayList<>();
+    private final Deque<String> current = new ArrayDeque<>();
+
+    PathBuilder(PredecessorMap predecessors, String beginWord) {
+        this.predecessors = predecessors;
+        this.beginWord = beginWord;
     }
 
-    /** Runs the BFS + backtracking that produces all shortest ladders. */
-    static class LadderFinder {
-        private final WordGraph graph;
-        private final Map<String, List<String>> parents = new HashMap<>();
-        private final List<List<String>> ladders = new ArrayList<>();
-
-        LadderFinder(WordGraph graph) {
-            this.graph = graph;
-        }
-
-        List<List<String>> findAll() {
-            if (!graph.isReachable()) return ladders;
-            if (buildParents()) {
-                LinkedList<String> path = new LinkedList<>();
-                path.add(graph.getEndWord());
-                collect(graph.getEndWord(), path);
-            }
-            return ladders;
-        }
-
-        /** Level-by-level BFS; records every parent that reaches a word at its shortest depth. */
-        private boolean buildParents() {
-            String begin = graph.getBeginWord();
-            String end = graph.getEndWord();
-            Set<String> currentLevel = new HashSet<>();
-            currentLevel.add(begin);
-            Set<String> visited = new HashSet<>();
-            visited.add(begin);
-
-            while (!currentLevel.isEmpty()) {
-                Set<String> nextLevel = new HashSet<>();
-                for (String word : currentLevel) {
-                    for (String next : graph.neighbours(word)) {
-                        if (visited.contains(next)) continue;
-                        parents.computeIfAbsent(next, k -> new ArrayList<>()).add(word);
-                        nextLevel.add(next);
-                    }
-                }
-                visited.addAll(nextLevel);
-                if (nextLevel.contains(end)) return true;
-                currentLevel = nextLevel;
-            }
-            return false;
-        }
-
-        /** DFS from endWord back to beginWord following the parents graph. */
-        private void collect(String word, LinkedList<String> path) {
-            if (word.equals(graph.getBeginWord())) {
-                ladders.add(new ArrayList<>(path));
-                return;
-            }
-            for (String parent : parents.getOrDefault(word, Collections.emptyList())) {
-                path.addFirst(parent);
-                collect(parent, path);
-                path.removeFirst();
-            }
-        }
+    List<List<String>> buildAllPathsTo(String endWord) {
+        current.push(endWord);
+        walkBack(endWord);
+        return paths;
     }
 
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        System.out.println(solution.findLadders("hit", "cog",
-                Arrays.asList("hot", "dot", "dog", "lot", "log", "cog")));
-        System.out.println(solution.findLadders("hit", "cog",
-                Arrays.asList("hot", "dot", "dog", "lot", "log")));
+    private void walkBack(String word) {
+        if (word.equals(beginWord)) {
+            paths.add(new ArrayList<>(current));
+            return;
+        }
+        for (String previous : predecessors.of(word)) {
+            current.push(previous);
+            walkBack(previous);
+            current.pop();
+        }
     }
 }
