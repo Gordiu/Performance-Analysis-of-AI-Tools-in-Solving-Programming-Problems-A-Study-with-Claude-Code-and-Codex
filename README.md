@@ -1,4 +1,4 @@
-# Comparative Assessment of AI-Generated Code Quality in Procedural and Object-Oriented Programming
+# Performance Analysis of Artificial Intelligence Tools in Solving Programming Problems: A Study with Claude Code and Codex
 
 Trabalho de Conclusão de Curso (TCC) que compara o código gerado por dois assistentes de IA, **Claude Code** e **Codex**, quando instruídos a resolver os mesmos problemas do LeetCode em dois paradigmas: **programação procedural** e **programação orientada a objetos**.
 
@@ -6,8 +6,8 @@ Trabalho de Conclusão de Curso (TCC) que compara o código gerado por dois assi
 
 | | |
 |---|---|
-| **Título** | Avaliação Comparativa da Qualidade de Código Gerado por Inteligência Artificial em Paradigmas de Programação Procedural e Orientada a Objetos |
-| **Title** | Comparative Evaluation of the Quality of AI-Generated Code in Procedural and Object-Oriented Programming Paradigms |
+| **Título** | Análise do desempenho de ferramentas de inteligência artificial na resolução de problemas de programação: um estudo com Claude Code e Codex |
+| **Title** | Performance Analysis of Artificial Intelligence Tools in Solving Programming Problems: A Study with Claude Code and Codex |
 | **Autor** | Thiago Rodrigues Machado |
 | **Orientador** | Prof. Thiago Fialho de Queiroz Lafeta |
 | **Curso** | Ciência da Computação, UNIFUCAMP, Monte Carmelo – MG, 2026 |
@@ -147,8 +147,8 @@ Os resultados podem variar. Os modelos não são determinísticos, e o LeetCode 
 ## Como citar
 
 ```
-MACHADO, Thiago Rodrigues. Avaliação Comparativa da Qualidade de Código Gerado por
-Inteligência Artificial em Paradigmas de Programação Procedural e Orientada a Objetos.
+MACHADO, Thiago Rodrigues. Análise do desempenho de ferramentas de inteligência artificial
+na resolução de problemas de programação: um estudo com Claude Code e Codex.
 2026. Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação) –
 UNIFUCAMP, Monte Carmelo, 2026.
 ```
