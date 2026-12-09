@@ -1,8 +1,8 @@
 # Performance Analysis of Artificial Intelligence Tools in Solving Programming Problems: A Study with Claude Code and Codex
 
-Trabalho de Conclusão de Curso (TCC) que compara o código gerado por dois assistentes de IA, **Claude Code** e **Codex**, quando instruídos a resolver os mesmos problemas do LeetCode em dois paradigmas: **programação procedural** e **programação orientada a objetos**.
+**Idioma:** Português | [English](README.en.md) | [Español](README.es.md)
 
-> **English summary.** This repository holds the dataset of an undergraduate thesis (UNIFUCAMP, 2026). Two AI coding assistants (Claude Code and Codex) solved 10 LeetCode problems (5 easy, 5 hard) in two paradigms: procedural (Python) and object-oriented (Java). Each configuration was generated 5 times in fresh conversations, for 200 solutions in total. Every solution was submitted to LeetCode, and a screenshot of the verdict, runtime and memory is stored next to the code.
+Trabalho de Conclusão de Curso (TCC) que compara o código gerado por dois assistentes de IA, **Claude Code** e **Codex**, quando instruídos a resolver os mesmos problemas do LeetCode em dois paradigmas: **programação procedural** e **programação orientada a objetos**.
 
 | | |
 |---|---|
@@ -77,7 +77,10 @@ Cada pasta `test` guarda exatamente dois arquivos:
 
 Na raiz, o arquivo `padrão-prompt.txt` registra exemplos da solicitação feita às ferramentas para gerar cada teste.
 
-A pasta `data/` guarda a planilha [`Resultados_por_questao.xlsx`](data/Resultados_por_questao.xlsx). Para cada questão, ela mostra os casos aprovados e a média ± desvio padrão amostral do tempo (ms) e da memória (MB) dos cinco testes de cada combinação de paradigma e ferramenta.
+A pasta `data/` guarda os dados extraídos das capturas:
+
+- [`resultados_por_submissao.csv`](data/resultados_por_submissao.csv) e [`resultados_por_submissao.json`](data/resultados_por_submissao.json): uma linha por submissão (200 ao todo), com situação, casos aprovados, tempo (ms), memória (MB), percentuais *Beats* (quando disponíveis, como fração de 0 a 1) e o caminho da captura.
+- [`Resultados_por_questao.xlsx`](data/Resultados_por_questao.xlsx): para cada questão, os casos aprovados e a média ± desvio padrão amostral do tempo e da memória dos cinco testes de cada combinação de paradigma e ferramenta.
 
 ### Formato dos enunciados
 
